@@ -33,7 +33,7 @@ The current call and a call list for the **AVM FRITZ!Box call monitor** integrat
 
 ### 2. Manual installation
 
-1. Download `fritzbox-call-card.js` from the latest [release](https://github.com/matthiasnattke/fritzbox-call-card/releases/latest).
+1. Download [`fritzbox-call-card.js`](https://github.com/matthiasnattke/fritzbox-call-card/raw/main/fritzbox-call-card.js).
 2. Copy it to `<config>/www/`.
 3. **Settings > Dashboards** → ⋮ → **Resources** → add `/local/fritzbox-call-card.js` as *JavaScript module*.
 4. Reload the browser.
