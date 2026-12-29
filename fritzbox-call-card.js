@@ -1,13 +1,33 @@
 /* FRITZ!Box Call Card – current call and call list (answered, dialled, missed) from the FRITZ!Box call monitor integration.
    MIT License – see LICENSE */
-const FCC_VERSION = '1.0.2';
+const FCC_VERSION = '1.1.0';
 const FCC_LANG = (h) => { const l = ((h && ((h.locale && h.locale.language) || h.language)) || 'en').slice(0, 2); return l === 'de' ? 'de' : 'en'; };
 const FCC_I18N = {
   en: { title: 'Phone', unknown: 'Unknown number', today: 'today', yesterday: 'yesterday', ringing: 'Ringing', silent: ' · phones stay silent', dialing: 'Dialling', talking: 'On a call', loading: 'Loading calls …', missed: 'missed', called: 'called', notReached: 'called, not reached', answered: 'answered', empty: 'No calls recorded yet. The list fills up from the next call on.', newMissed: (n) => `${n} missed`, nothingMissed: 'nothing missed', quietOn: (to) => `🔕 Do not disturb · phones silent until ${to}:00`, quietOff: (f, t) => `🔔 Do not disturb daily ${f}:00–${t}:00` },
   de: { title: 'Telefon', unknown: 'Unbekannte Nummer', today: 'heute', yesterday: 'gestern', ringing: 'Es klingelt', silent: ' · Telefone bleiben stumm', dialing: 'Es wird gewählt', talking: 'Im Gespräch', loading: 'Anrufe werden geladen …', missed: 'verpasst', called: 'angerufen', notReached: 'angerufen, nicht erreicht', answered: 'angenommen', empty: 'Noch keine Anrufe aufgezeichnet. Die Liste füllt sich ab dem nächsten Anruf.', newMissed: (n) => `${n} verpasst`, nothingMissed: 'nichts verpasst', quietOn: (to) => `🔕 Klingelsperre aktiv · Telefone stumm bis ${to} Uhr`, quietOff: (f, t) => `🔔 Klingelsperre täglich ${f}–${t} Uhr` },
 };
+// Labels of the visual editor follow the language of the Home Assistant user.
+const FCC_UI = (o) => { const el = document.querySelector('home-assistant'); return o[FCC_LANG(el && el.hass)]; };
+const FCC_FORM = {
+  en: { entity: 'Call monitor', entity_: 'Sensor of the FRITZ!Box call monitor integration', title: 'Title', compact: 'Compact', max: 'Calls in the list', days: 'Days of history', quiet: 'Do not disturb', from: 'From (hour)', to: 'Until (hour)' },
+  de: { entity: 'Anrufmonitor', entity_: 'Sensor der Integration FRITZ!Box-Anrufmonitor', title: 'Titel', compact: 'Kompakt', max: 'Anrufe in der Liste', days: 'Tage im Verlauf', quiet: 'Klingelsperre', from: 'Von (Stunde)', to: 'Bis (Stunde)' },
+};
+const fccIs = (h, id) => { const s = h && h.states && h.states[id], e = h && h.entities && h.entities[id], o = (s && s.attributes && s.attributes.options) || []; return !!s && id.startsWith('sensor.') && ((e && e.platform === 'fritzbox_callmonitor') || ['ringing', 'dialing', 'talking', 'idle'].every((x) => o.includes(x))); };
 class FritzboxCallCard extends HTMLElement {
-  static getStubConfig() { return { entity: '' }; }
+  static getStubConfig(h) { return { entity: Object.keys((h && h.states) || {}).find((i) => fccIs(h, i)) || '' }; }
+  static getConfigForm() {
+    const T = FCC_UI(FCC_FORM);
+    return {
+      schema: [
+        { name: 'entity', required: true, selector: { entity: { filter: { domain: 'sensor' } } } },
+        { name: 'title', selector: { text: {} } },
+        { name: 'compact', selector: { boolean: {} } },
+        { name: '', type: 'grid', schema: [{ name: 'max', selector: { number: { mode: 'box', min: 1, max: 100 } } }, { name: 'days', selector: { number: { mode: 'box', min: 1, max: 60 } } }] },
+        { name: 'quiet', type: 'expandable', title: T.quiet, schema: [{ name: '', type: 'grid', schema: ['from', 'to'].map((name) => ({ name, selector: { number: { mode: 'box', min: 0, max: 24 } } })) }] },
+      ],
+      computeLabel: (s) => T[s.name], computeHelper: (s) => T[s.name + '_'],
+    };
+  }
   setConfig(c) { if (!c || !c.entity) throw new Error('entity (call monitor sensor) is required'); this._c = c; this._st = null; this._calls = null; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); }
   getCardSize() { return this._c.compact ? 3 : 6; }
   getGridOptions() { return { columns: 12, rows: 'auto' }; }
@@ -91,5 +111,5 @@ ha-card{display:block;padding:14px;overflow:hidden}
 }
 if (!customElements.get('fritzbox-call-card')) customElements.define('fritzbox-call-card', FritzboxCallCard);
 window.customCards = window.customCards || [];
-if (!window.customCards.some((c) => c.type === 'fritzbox-call-card')) window.customCards.push({ type: 'fritzbox-call-card', name: 'FRITZ!Box Call Card', description: 'Current call and call list from the FRITZ!Box call monitor' });
+if (!window.customCards.some((c) => c.type === 'fritzbox-call-card')) window.customCards.push({ type: 'fritzbox-call-card', name: 'FRITZ!Box Call Card', description: 'Current call and call list from the FRITZ!Box call monitor', getEntitySuggestion: (h, id) => (!fccIs(h, id) ? null : FCC_LANG(h) === 'de' ? [{ label: 'Liste', config: { type: 'custom:fritzbox-call-card', entity: id } }, { label: 'Kompakt', config: { type: 'custom:fritzbox-call-card', entity: id, compact: true } }] : [{ label: 'List', config: { type: 'custom:fritzbox-call-card', entity: id } }, { label: 'Compact', config: { type: 'custom:fritzbox-call-card', entity: id, compact: true } }]) });
 console.info(`%c FRITZBOX-CALL-CARD %c ${FCC_VERSION} `, 'color:#fff;background:#d63b36;font-weight:700', 'color:#d63b36;background:#fff');

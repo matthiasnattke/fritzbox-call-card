@@ -42,6 +42,8 @@ Requires the [FRITZ!Box call monitor integration](https://www.home-assistant.io/
 
 ## Options
 
+All common options can be set in the **visual editor** (English and German). From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick the sensor of the FRITZ!Box call monitor.
+
 | Option | Description |
 |---|---|
 | `entity` | Call monitor sensor (required) |
