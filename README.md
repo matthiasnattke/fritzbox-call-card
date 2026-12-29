@@ -15,7 +15,7 @@ The current call and a call list for the **AVM FRITZ!Box call monitor** integrat
 - **Call list** from the recorder history: answered, dialled, not reached and missed – with name from the phone book, number, time and duration.
 - **Missed calls** are counted until you tap the badge (stored per browser).
 - Optional **do-not-disturb** hint, e.g. when the FRITZ!Box blocks ringing at night.
-- English and German texts.
+- Texts in **all languages of Home Assistant**, following the user's language.
 
 ## Installation
 
@@ -33,8 +33,8 @@ The current call and a call list for the **AVM FRITZ!Box call monitor** integrat
 
 ### 2. Manual installation
 
-1. Download [`fritzbox-call-card.js`](https://github.com/matthiasnattke/fritzbox-call-card/raw/main/fritzbox-call-card.js).
-2. Copy it to `<config>/www/`.
+1. Download [`fritzbox-call-card.js`](https://github.com/matthiasnattke/fritzbox-call-card/raw/main/fritzbox-call-card.js) and, for languages other than English and German, [`fritzbox-call-card-lang.js`](https://github.com/matthiasnattke/fritzbox-call-card/raw/main/fritzbox-call-card-lang.js).
+2. Copy both to the same folder, `<config>/www/`. Only the first one is added as a resource.
 3. **Settings > Dashboards** → ⋮ → **Resources** → add `/local/fritzbox-call-card.js` as *JavaScript module*.
 4. Reload the browser.
 
@@ -42,7 +42,7 @@ Requires the [FRITZ!Box call monitor integration](https://www.home-assistant.io/
 
 ## Options
 
-All common options can be set in the **visual editor** (English and German). From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick the sensor of the FRITZ!Box call monitor.
+All common options can be set in the **visual editor**. From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick the sensor of the FRITZ!Box call monitor.
 
 | Option | Description |
 |---|---|
@@ -73,7 +73,7 @@ Laufender Anruf und Anrufliste aus dem FRITZ!Box-Anrufmonitor: klingelt, im Gesp
 - Animations stop when the system asks for reduced motion.
 - Text contrast is checked in the light and dark default theme (WCAG AA).
 - Times follow your Home Assistant profile (12 or 24 hours).
-- Texts are available in English and German; other languages fall back to English. Translations are welcome as a pull request.
+- Texts are available in all 65 languages and variants Home Assistant offers. English and German are maintained by the author; the others were translated by an AI (Claude) and still need a native speaker's eye. **Something sounds odd? [Improving a translation](TRANSLATING.md) takes two minutes and no programming.**
 
 ## ☕ Support this project
 

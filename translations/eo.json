@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Vokmonitoro",
+  "Sensor of the FRITZ!Box call monitor integration": "Sensilo de la integraĵo vokmonitoro FRITZ!Box",
+  "Title": "Titolo",
+  "Compact view": "Kompakta vido",
+  "Calls in the list": "Vokoj en la listo",
+  "Days of history": "Tagoj de historio",
+  "Do not disturb": "Ne ĝeni",
+  "Start (hour)": "Komenco (horo)",
+  "End (hour)": "Fino (horo)",
+  "Phone": "Telefono",
+  "Unknown number": "Nekonata numero",
+  "The phone is ringing": "La telefono sonoras",
+  "Calling": "Vokante",
+  "On a call": "En voko",
+  "Loading …": "Ŝargante …",
+  "missed call": "maltrafita voko",
+  "outgoing call": "elira voko",
+  "outgoing call, not reached": "elira voko, neniu respondo",
+  "answered call": "respondita voko",
+  "No calls recorded yet.": "Ankoraŭ neniuj vokoj registritaj.",
+  "no missed calls": "neniuj maltrafitaj vokoj"
+}

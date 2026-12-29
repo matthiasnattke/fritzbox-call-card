@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Arama izleyici",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Box arama izleyici entegrasyonunun sensörü",
+  "Title": "Başlık",
+  "Compact view": "Sıkışık görünüm",
+  "Calls in the list": "Listedeki aramalar",
+  "Days of history": "Geçmiş günleri",
+  "Do not disturb": "Rahatsız etmeyin",
+  "Start (hour)": "Başlangıç (saat)",
+  "End (hour)": "Bitiş (saat)",
+  "Phone": "Telefon",
+  "Unknown number": "Bilinmeyen numara",
+  "The phone is ringing": "Telefon çalıyor",
+  "Calling": "Aranıyor",
+  "On a call": "Görüşme sürüyor",
+  "Loading …": "Yükleniyor …",
+  "missed call": "cevapsız arama",
+  "outgoing call": "giden arama",
+  "outgoing call, not reached": "giden arama, yanıt yok",
+  "answered call": "yanıtlanan arama",
+  "No calls recorded yet.": "Henüz kayıtlı arama yok.",
+  "no missed calls": "cevapsız arama yok"
+}

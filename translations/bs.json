@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Nadzor poziva",
+  "Sensor of the FRITZ!Box call monitor integration": "Senzor integracije za nadzor poziva FRITZ!Box",
+  "Title": "Naslov",
+  "Compact view": "Sažeti prikaz",
+  "Calls in the list": "Pozivi na listi",
+  "Days of history": "Dani historije",
+  "Do not disturb": "Ne ometaj",
+  "Start (hour)": "Početak (sat)",
+  "End (hour)": "Kraj (sat)",
+  "Phone": "Telefon",
+  "Unknown number": "Nepoznat broj",
+  "The phone is ringing": "Telefon zvoni",
+  "Calling": "Pozivanje",
+  "On a call": "Poziv u toku",
+  "Loading …": "Učitavanje …",
+  "missed call": "propušten poziv",
+  "outgoing call": "odlazni poziv",
+  "outgoing call, not reached": "odlazni poziv, bez odgovora",
+  "answered call": "primljen poziv",
+  "No calls recorded yet.": "Još nema zabilježenih poziva.",
+  "no missed calls": "nema propuštenih poziva"
+}

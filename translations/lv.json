@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Zvanu uzraugs",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Box zvanu uzrauga integrācijas sensors",
+  "Title": "Virsraksts",
+  "Compact view": "Kompakts skats",
+  "Calls in the list": "Zvani sarakstā",
+  "Days of history": "Vēstures dienas",
+  "Do not disturb": "Netraucēt",
+  "Start (hour)": "Sākums (stunda)",
+  "End (hour)": "Beigas (stunda)",
+  "Phone": "Tālrunis",
+  "Unknown number": "Nezināms numurs",
+  "The phone is ringing": "Tālrunis zvana",
+  "Calling": "Zvana",
+  "On a call": "Notiek saruna",
+  "Loading …": "Ielāde …",
+  "missed call": "neatbildēts zvans",
+  "outgoing call": "izejošs zvans",
+  "outgoing call, not reached": "izejošs zvans, nav atbildes",
+  "answered call": "atbildēts zvans",
+  "No calls recorded yet.": "Vēl nav reģistrētu zvanu.",
+  "no missed calls": "nav neatbildētu zvanu"
+}

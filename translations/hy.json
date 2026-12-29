@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Զանգերի հսկում",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Box զանգերի հսկման ինտեգրման տվիչ",
+  "Title": "Վերնագիր",
+  "Compact view": "Սեղմ տեսք",
+  "Calls in the list": "Զանգեր ցանկում",
+  "Days of history": "Պատմության օրեր",
+  "Do not disturb": "Չանհանգստացնել",
+  "Start (hour)": "Սկիզբ (ժամ)",
+  "End (hour)": "Վերջ (ժամ)",
+  "Phone": "Հեռախոս",
+  "Unknown number": "Անհայտ համար",
+  "The phone is ringing": "Հեռախոսը զանգում է",
+  "Calling": "Զանգահարում է",
+  "On a call": "Խոսակցություն",
+  "Loading …": "Բեռնվում է …",
+  "missed call": "բաց թողնված զանգ",
+  "outgoing call": "ելքային զանգ",
+  "outgoing call, not reached": "ելքային զանգ, պատասխան չկա",
+  "answered call": "ընդունված զանգ",
+  "No calls recorded yet.": "Դեռ գրանցված զանգեր չկան։",
+  "no missed calls": "բաց թողնված զանգեր չկան"
+}

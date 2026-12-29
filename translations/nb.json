@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Anropsmonitor",
+  "Sensor of the FRITZ!Box call monitor integration": "Sensor fra integrasjonen FRITZ!Box-anropsmonitor",
+  "Title": "Tittel",
+  "Compact view": "Kompakt visning",
+  "Calls in the list": "Anrop i listen",
+  "Days of history": "Dager i historikken",
+  "Do not disturb": "Ikke forstyrr",
+  "Start (hour)": "Start (time)",
+  "End (hour)": "Slutt (time)",
+  "Phone": "Telefon",
+  "Unknown number": "Ukjent nummer",
+  "The phone is ringing": "Telefonen ringer",
+  "Calling": "Ringer opp",
+  "On a call": "I samtale",
+  "Loading …": "Laster …",
+  "missed call": "tapt anrop",
+  "outgoing call": "utgående anrop",
+  "outgoing call, not reached": "utgående anrop, ikke svar",
+  "answered call": "besvart anrop",
+  "No calls recorded yet.": "Ingen anrop registrert ennå.",
+  "no missed calls": "ingen tapte anrop"
+}

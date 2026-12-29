@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Monitor de apeluri",
+  "Sensor of the FRITZ!Box call monitor integration": "Senzorul integrării monitorului de apeluri FRITZ!Box",
+  "Title": "Titlu",
+  "Compact view": "Vizualizare compactă",
+  "Calls in the list": "Apeluri în listă",
+  "Days of history": "Zile de istoric",
+  "Do not disturb": "Nu deranja",
+  "Start (hour)": "Început (oră)",
+  "End (hour)": "Sfârșit (oră)",
+  "Phone": "Telefon",
+  "Unknown number": "Număr necunoscut",
+  "The phone is ringing": "Telefonul sună",
+  "Calling": "Se apelează",
+  "On a call": "În convorbire",
+  "Loading …": "Se încarcă …",
+  "missed call": "apel pierdut",
+  "outgoing call": "apel efectuat",
+  "outgoing call, not reached": "apel efectuat, fără răspuns",
+  "answered call": "apel preluat",
+  "No calls recorded yet.": "Încă nu există apeluri înregistrate.",
+  "no missed calls": "fără apeluri pierdute"
+}

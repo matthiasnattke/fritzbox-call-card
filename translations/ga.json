@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Monatóir glaonna",
+  "Sensor of the FRITZ!Box call monitor integration": "Braiteoir ó chomhtháthú monatóra glaonna FRITZ!Box",
+  "Title": "Teideal",
+  "Compact view": "Amharc dlúth",
+  "Calls in the list": "Glaonna sa liosta",
+  "Days of history": "Laethanta staire",
+  "Do not disturb": "Ná cuir isteach orm",
+  "Start (hour)": "Tús (uair)",
+  "End (hour)": "Deireadh (uair)",
+  "Phone": "Fón",
+  "Unknown number": "Uimhir anaithnid",
+  "The phone is ringing": "Tá an fón ag bualadh",
+  "Calling": "Ag glaoch",
+  "On a call": "Ar ghlao",
+  "Loading …": "Á lódáil …",
+  "missed call": "glao caillte",
+  "outgoing call": "glao amach",
+  "outgoing call, not reached": "glao amach, gan freagra",
+  "answered call": "glao freagartha",
+  "No calls recorded yet.": "Níl aon ghlao taifeadta fós.",
+  "no missed calls": "gan ghlaonna caillte"
+}

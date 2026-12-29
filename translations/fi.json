@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Puheluvalvonta",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Box-puheluvalvonnan integraation anturi",
+  "Title": "Otsikko",
+  "Compact view": "Tiivis näkymä",
+  "Calls in the list": "Puheluita luettelossa",
+  "Days of history": "Historian päivät",
+  "Do not disturb": "Älä häiritse",
+  "Start (hour)": "Alku (tunti)",
+  "End (hour)": "Loppu (tunti)",
+  "Phone": "Puhelin",
+  "Unknown number": "Tuntematon numero",
+  "The phone is ringing": "Puhelin soi",
+  "Calling": "Soitetaan",
+  "On a call": "Puhelu käynnissä",
+  "Loading …": "Ladataan …",
+  "missed call": "vastaamaton puhelu",
+  "outgoing call": "lähtevä puhelu",
+  "outgoing call, not reached": "lähtevä puhelu, ei vastausta",
+  "answered call": "vastattu puhelu",
+  "No calls recorded yet.": "Puheluita ei ole vielä kirjattu.",
+  "no missed calls": "ei vastaamattomia puheluita"
+}

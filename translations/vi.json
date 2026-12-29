@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Theo dõi cuộc gọi",
+  "Sensor of the FRITZ!Box call monitor integration": "Cảm biến của tích hợp theo dõi cuộc gọi FRITZ!Box",
+  "Title": "Tiêu đề",
+  "Compact view": "Hiển thị gọn",
+  "Calls in the list": "Số cuộc gọi trong danh sách",
+  "Days of history": "Số ngày lịch sử",
+  "Do not disturb": "Không làm phiền",
+  "Start (hour)": "Bắt đầu (giờ)",
+  "End (hour)": "Kết thúc (giờ)",
+  "Phone": "Điện thoại",
+  "Unknown number": "Số lạ",
+  "The phone is ringing": "Điện thoại đang đổ chuông",
+  "Calling": "Đang gọi",
+  "On a call": "Đang nói chuyện",
+  "Loading …": "Đang tải …",
+  "missed call": "cuộc gọi nhỡ",
+  "outgoing call": "cuộc gọi đi",
+  "outgoing call, not reached": "cuộc gọi đi, không trả lời",
+  "answered call": "cuộc gọi đã nghe",
+  "No calls recorded yet.": "Chưa ghi nhận cuộc gọi nào.",
+  "no missed calls": "không có cuộc gọi nhỡ"
+}

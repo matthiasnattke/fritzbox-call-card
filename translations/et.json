@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Kõnejälgija",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Boxi kõnejälgija sidumise andur",
+  "Title": "Pealkiri",
+  "Compact view": "Kompaktne vaade",
+  "Calls in the list": "Kõnesid loendis",
+  "Days of history": "Ajaloo päevad",
+  "Do not disturb": "Mitte segada",
+  "Start (hour)": "Algus (tund)",
+  "End (hour)": "Lõpp (tund)",
+  "Phone": "Telefon",
+  "Unknown number": "Tundmatu number",
+  "The phone is ringing": "Telefon heliseb",
+  "Calling": "Helistamine",
+  "On a call": "Kõne käib",
+  "Loading …": "Laadimine …",
+  "missed call": "vastamata kõne",
+  "outgoing call": "väljuv kõne",
+  "outgoing call, not reached": "väljuv kõne, vastust pole",
+  "answered call": "vastatud kõne",
+  "No calls recorded yet.": "Kõnesid pole veel salvestatud.",
+  "no missed calls": "vastamata kõnesid pole"
+}

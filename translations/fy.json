@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Oprop-monitor",
+  "Sensor of the FRITZ!Box call monitor integration": "Sensor fan de yntegraasje FRITZ!Box-oprop-monitor",
+  "Title": "Titel",
+  "Compact view": "Kompakte werjefte",
+  "Calls in the list": "Oproppen yn de list",
+  "Days of history": "Dagen skiednis",
+  "Do not disturb": "Net steure",
+  "Start (hour)": "Begjin (oere)",
+  "End (hour)": "Ein (oere)",
+  "Phone": "Telefoan",
+  "Unknown number": "Unbekend nûmer",
+  "The phone is ringing": "De telefoan giet",
+  "Calling": "Oan it beljen",
+  "On a call": "Yn petear",
+  "Loading …": "Oan it laden …",
+  "missed call": "miste oprop",
+  "outgoing call": "útgeande oprop",
+  "outgoing call, not reached": "útgeande oprop, gjin antwurd",
+  "answered call": "beantwurde oprop",
+  "No calls recorded yet.": "Noch gjin oproppen registrearre.",
+  "no missed calls": "gjin miste oproppen"
+}

@@ -1,0 +1,23 @@
+{
+  "Call monitor": "कॉल मॉनिटर",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Box कॉल मॉनिटर इंटीग्रेशन का सेंसर",
+  "Title": "शीर्षक",
+  "Compact view": "संक्षिप्त दृश्य",
+  "Calls in the list": "सूची में कॉल",
+  "Days of history": "इतिहास के दिन",
+  "Do not disturb": "परेशान न करें",
+  "Start (hour)": "शुरुआत (घंटा)",
+  "End (hour)": "अंत (घंटा)",
+  "Phone": "फ़ोन",
+  "Unknown number": "अज्ञात नंबर",
+  "The phone is ringing": "फ़ोन बज रहा है",
+  "Calling": "कॉल लग रही है",
+  "On a call": "कॉल जारी है",
+  "Loading …": "लोड हो रहा है …",
+  "missed call": "छूटी हुई कॉल",
+  "outgoing call": "की गई कॉल",
+  "outgoing call, not reached": "की गई कॉल, उत्तर नहीं",
+  "answered call": "उठाई गई कॉल",
+  "No calls recorded yet.": "अभी तक कोई कॉल दर्ज नहीं।",
+  "no missed calls": "कोई छूटी हुई कॉल नहीं"
+}

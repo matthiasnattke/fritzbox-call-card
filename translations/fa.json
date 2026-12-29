@@ -1,0 +1,23 @@
+{
+  "Call monitor": "پایش تماس",
+  "Sensor of the FRITZ!Box call monitor integration": "حسگر یکپارچه‌سازی پایش تماس FRITZ!Box",
+  "Title": "عنوان",
+  "Compact view": "نمای فشرده",
+  "Calls in the list": "تماس‌های فهرست",
+  "Days of history": "روزهای تاریخچه",
+  "Do not disturb": "مزاحم نشوید",
+  "Start (hour)": "آغاز (ساعت)",
+  "End (hour)": "پایان (ساعت)",
+  "Phone": "تلفن",
+  "Unknown number": "شماره ناشناس",
+  "The phone is ringing": "تلفن زنگ می‌زند",
+  "Calling": "در حال شماره‌گیری",
+  "On a call": "در حال مکالمه",
+  "Loading …": "در حال بارگذاری …",
+  "missed call": "تماس بی‌پاسخ",
+  "outgoing call": "تماس خروجی",
+  "outgoing call, not reached": "تماس خروجی، بدون پاسخ",
+  "answered call": "تماس پاسخ‌داده‌شده",
+  "No calls recorded yet.": "هنوز تماسی ثبت نشده است.",
+  "no missed calls": "تماس بی‌پاسخ نیست"
+}

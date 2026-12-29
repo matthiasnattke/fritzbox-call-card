@@ -1,0 +1,23 @@
+{
+  "Call monitor": "அழைப்புக் கண்காணிப்பு",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Box அழைப்புக் கண்காணிப்பு ஒருங்கிணைப்பின் உணரி",
+  "Title": "தலைப்பு",
+  "Compact view": "சுருக்கமான காட்சி",
+  "Calls in the list": "பட்டியலில் அழைப்புகள்",
+  "Days of history": "வரலாற்று நாட்கள்",
+  "Do not disturb": "தொந்தரவு செய்யாதே",
+  "Start (hour)": "தொடக்கம் (மணி)",
+  "End (hour)": "முடிவு (மணி)",
+  "Phone": "தொலைபேசி",
+  "Unknown number": "அறியப்படாத எண்",
+  "The phone is ringing": "தொலைபேசி ஒலிக்கிறது",
+  "Calling": "அழைக்கிறது",
+  "On a call": "உரையாடலில்",
+  "Loading …": "ஏற்றுகிறது …",
+  "missed call": "தவறிய அழைப்பு",
+  "outgoing call": "வெளிச்செல்லும் அழைப்பு",
+  "outgoing call, not reached": "வெளிச்செல்லும் அழைப்பு, பதில் இல்லை",
+  "answered call": "ஏற்ற அழைப்பு",
+  "No calls recorded yet.": "இன்னும் அழைப்புகள் பதிவாகவில்லை.",
+  "no missed calls": "தவறிய அழைப்புகள் இல்லை"
+}

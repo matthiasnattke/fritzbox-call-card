@@ -1,0 +1,23 @@
+{
+  "Call monitor": "來電監視",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Box 來電監視整合的感測器",
+  "Title": "標題",
+  "Compact view": "精簡檢視",
+  "Calls in the list": "列表中的通話數",
+  "Days of history": "歷史天數",
+  "Do not disturb": "勿擾",
+  "Start (hour)": "開始（小時）",
+  "End (hour)": "結束（小時）",
+  "Phone": "電話",
+  "Unknown number": "未知號碼",
+  "The phone is ringing": "電話正在響",
+  "Calling": "正在撥號",
+  "On a call": "通話中",
+  "Loading …": "正在載入 …",
+  "missed call": "未接來電",
+  "outgoing call": "撥出電話",
+  "outgoing call, not reached": "撥出電話，無人接聽",
+  "answered call": "已接來電",
+  "No calls recorded yet.": "尚無通話紀錄。",
+  "no missed calls": "沒有未接來電"
+}

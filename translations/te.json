@@ -1,0 +1,23 @@
+{
+  "Call monitor": "కాల్ మానిటర్",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Box కాల్ మానిటర్ ఇంటిగ్రేషన్ సెన్సార్",
+  "Title": "శీర్షిక",
+  "Compact view": "సంక్షిప్త వీక్షణ",
+  "Calls in the list": "జాబితాలో కాల్‌లు",
+  "Days of history": "చరిత్ర రోజులు",
+  "Do not disturb": "అంతరాయం కలిగించవద్దు",
+  "Start (hour)": "ప్రారంభం (గంట)",
+  "End (hour)": "ముగింపు (గంట)",
+  "Phone": "ఫోన్",
+  "Unknown number": "తెలియని నంబర్",
+  "The phone is ringing": "ఫోన్ మోగుతోంది",
+  "Calling": "డయల్ చేస్తోంది",
+  "On a call": "కాల్‌లో ఉంది",
+  "Loading …": "లోడ్ అవుతోంది …",
+  "missed call": "తప్పిన కాల్",
+  "outgoing call": "చేసిన కాల్",
+  "outgoing call, not reached": "చేసిన కాల్, సమాధానం లేదు",
+  "answered call": "ఎత్తిన కాల్",
+  "No calls recorded yet.": "ఇంకా కాల్‌లు నమోదు కాలేదు.",
+  "no missed calls": "తప్పిన కాల్‌లు లేవు"
+}

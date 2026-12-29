@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Opkaldsmonitor",
+  "Sensor of the FRITZ!Box call monitor integration": "Sensor fra integrationen FRITZ!Box-opkaldsmonitor",
+  "Title": "Titel",
+  "Compact view": "Kompakt visning",
+  "Calls in the list": "Opkald på listen",
+  "Days of history": "Dage i historikken",
+  "Do not disturb": "Forstyr ikke",
+  "Start (hour)": "Start (time)",
+  "End (hour)": "Slut (time)",
+  "Phone": "Telefon",
+  "Unknown number": "Ukendt nummer",
+  "The phone is ringing": "Telefonen ringer",
+  "Calling": "Ringer op",
+  "On a call": "I samtale",
+  "Loading …": "Indlæser …",
+  "missed call": "ubesvaret opkald",
+  "outgoing call": "udgående opkald",
+  "outgoing call, not reached": "udgående opkald, intet svar",
+  "answered call": "besvaret opkald",
+  "No calls recorded yet.": "Ingen opkald registreret endnu.",
+  "no missed calls": "ingen ubesvarede opkald"
+}

@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Símtalavakt",
+  "Sensor of the FRITZ!Box call monitor integration": "Skynjari úr samþættingu símtalavaktar FRITZ!Box",
+  "Title": "Titill",
+  "Compact view": "Þétt sýn",
+  "Calls in the list": "Símtöl á lista",
+  "Days of history": "Dagar í sögu",
+  "Do not disturb": "Ónáðið ekki",
+  "Start (hour)": "Upphaf (klst.)",
+  "End (hour)": "Lok (klst.)",
+  "Phone": "Sími",
+  "Unknown number": "Óþekkt númer",
+  "The phone is ringing": "Síminn hringir",
+  "Calling": "Hringi",
+  "On a call": "Í símtali",
+  "Loading …": "Hleð …",
+  "missed call": "ósvarað símtal",
+  "outgoing call": "hringt út",
+  "outgoing call, not reached": "hringt út, ekkert svar",
+  "answered call": "svarað símtal",
+  "No calls recorded yet.": "Engin símtöl skráð enn.",
+  "no missed calls": "engin ósvöruð símtöl"
+}

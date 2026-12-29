@@ -1,0 +1,23 @@
+{
+  "Call monitor": "مراقب المكالمات",
+  "Sensor of the FRITZ!Box call monitor integration": "مستشعر تكامل مراقب مكالمات FRITZ!Box",
+  "Title": "العنوان",
+  "Compact view": "عرض مضغوط",
+  "Calls in the list": "المكالمات في القائمة",
+  "Days of history": "أيام السجل",
+  "Do not disturb": "عدم الإزعاج",
+  "Start (hour)": "البداية (الساعة)",
+  "End (hour)": "النهاية (الساعة)",
+  "Phone": "الهاتف",
+  "Unknown number": "رقم غير معروف",
+  "The phone is ringing": "الهاتف يرن",
+  "Calling": "جارٍ الاتصال",
+  "On a call": "مكالمة جارية",
+  "Loading …": "جارٍ التحميل …",
+  "missed call": "مكالمة فائتة",
+  "outgoing call": "مكالمة صادرة",
+  "outgoing call, not reached": "مكالمة صادرة، لا رد",
+  "answered call": "مكالمة مجابة",
+  "No calls recorded yet.": "لم تُسجل أي مكالمات بعد.",
+  "no missed calls": "لا توجد مكالمات فائتة"
+}

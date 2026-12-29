@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Monitor hovorů",
+  "Sensor of the FRITZ!Box call monitor integration": "Senzor integrace monitoru hovorů FRITZ!Box",
+  "Title": "Název karty",
+  "Compact view": "Kompaktní zobrazení",
+  "Calls in the list": "Hovory v seznamu",
+  "Days of history": "Dny historie",
+  "Do not disturb": "Nerušit",
+  "Start (hour)": "Začátek (hodina)",
+  "End (hour)": "Konec (hodina)",
+  "Phone": "Telefon",
+  "Unknown number": "Neznámé číslo",
+  "The phone is ringing": "Telefon zvoní",
+  "Calling": "Vytáčení",
+  "On a call": "Probíhá hovor",
+  "Loading …": "Načítání …",
+  "missed call": "zmeškaný hovor",
+  "outgoing call": "odchozí hovor",
+  "outgoing call, not reached": "odchozí hovor, bez odpovědi",
+  "answered call": "přijatý hovor",
+  "No calls recorded yet.": "Zatím nejsou zaznamenány žádné hovory.",
+  "no missed calls": "žádné zmeškané hovory"
+}

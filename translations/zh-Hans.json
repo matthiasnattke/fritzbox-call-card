@@ -1,0 +1,23 @@
+{
+  "Call monitor": "来电监视",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Box 来电监视集成的传感器",
+  "Title": "标题",
+  "Compact view": "紧凑视图",
+  "Calls in the list": "列表中的通话数",
+  "Days of history": "历史天数",
+  "Do not disturb": "勿扰",
+  "Start (hour)": "开始（小时）",
+  "End (hour)": "结束（小时）",
+  "Phone": "电话",
+  "Unknown number": "未知号码",
+  "The phone is ringing": "电话正在响",
+  "Calling": "正在拨号",
+  "On a call": "通话中",
+  "Loading …": "正在加载 …",
+  "missed call": "未接来电",
+  "outgoing call": "拨出电话",
+  "outgoing call, not reached": "拨出电话，无人接听",
+  "answered call": "已接来电",
+  "No calls recorded yet.": "尚无通话记录。",
+  "no missed calls": "没有未接来电"
+}

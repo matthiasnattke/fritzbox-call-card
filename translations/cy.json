@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Monitor galwadau",
+  "Sensor of the FRITZ!Box call monitor integration": "Synhwyrydd integreiddiad monitor galwadau FRITZ!Box",
+  "Title": "Teitl",
+  "Compact view": "Golwg gryno",
+  "Calls in the list": "Galwadau yn y rhestr",
+  "Days of history": "Diwrnodau o hanes",
+  "Do not disturb": "Peidiwch â tharfu",
+  "Start (hour)": "Dechrau (awr)",
+  "End (hour)": "Diwedd (awr)",
+  "Phone": "Ffôn",
+  "Unknown number": "Rhif anhysbys",
+  "The phone is ringing": "Mae'r ffôn yn canu",
+  "Calling": "Yn deialu",
+  "On a call": "Mewn galwad",
+  "Loading …": "Yn llwytho …",
+  "missed call": "galwad a gollwyd",
+  "outgoing call": "galwad allan",
+  "outgoing call, not reached": "galwad allan, dim ateb",
+  "answered call": "galwad a atebwyd",
+  "No calls recorded yet.": "Dim galwadau wedi'u cofnodi eto.",
+  "no missed calls": "dim galwadau a gollwyd"
+}

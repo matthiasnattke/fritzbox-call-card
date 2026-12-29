@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Pemantau panggilan",
+  "Sensor of the FRITZ!Box call monitor integration": "Penderia integrasi pemantau panggilan FRITZ!Box",
+  "Title": "Tajuk",
+  "Compact view": "Paparan padat",
+  "Calls in the list": "Panggilan dalam senarai",
+  "Days of history": "Hari sejarah",
+  "Do not disturb": "Jangan ganggu",
+  "Start (hour)": "Mula (jam)",
+  "End (hour)": "Tamat (jam)",
+  "Phone": "Telefon",
+  "Unknown number": "Nombor tidak dikenali",
+  "The phone is ringing": "Telefon berdering",
+  "Calling": "Mendail",
+  "On a call": "Dalam panggilan",
+  "Loading …": "Memuatkan …",
+  "missed call": "panggilan terlepas",
+  "outgoing call": "panggilan keluar",
+  "outgoing call, not reached": "panggilan keluar, tiada jawapan",
+  "answered call": "panggilan dijawab",
+  "No calls recorded yet.": "Belum ada panggilan direkodkan.",
+  "no missed calls": "tiada panggilan terlepas"
+}

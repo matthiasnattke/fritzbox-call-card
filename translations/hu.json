@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Hívásfigyelő",
+  "Sensor of the FRITZ!Box call monitor integration": "A FRITZ!Box hívásfigyelő integráció érzékelője",
+  "Title": "Cím",
+  "Compact view": "Tömör nézet",
+  "Calls in the list": "Hívások a listában",
+  "Days of history": "Előzmények napjai",
+  "Do not disturb": "Ne zavarjanak",
+  "Start (hour)": "Kezdet (óra)",
+  "End (hour)": "Vége (óra)",
+  "Phone": "Telefon",
+  "Unknown number": "Ismeretlen szám",
+  "The phone is ringing": "Cseng a telefon",
+  "Calling": "Tárcsázás",
+  "On a call": "Hívás folyamatban",
+  "Loading …": "Betöltés …",
+  "missed call": "nem fogadott hívás",
+  "outgoing call": "kimenő hívás",
+  "outgoing call, not reached": "kimenő hívás, nincs válasz",
+  "answered call": "fogadott hívás",
+  "No calls recorded yet.": "Még nincs rögzített hívás.",
+  "no missed calls": "nincs nem fogadott hívás"
+}

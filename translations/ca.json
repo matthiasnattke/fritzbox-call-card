@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Monitor de trucades",
+  "Sensor of the FRITZ!Box call monitor integration": "Sensor de la integració del monitor de trucades FRITZ!Box",
+  "Title": "Títol",
+  "Compact view": "Vista compacta",
+  "Calls in the list": "Trucades a la llista",
+  "Days of history": "Dies d'historial",
+  "Do not disturb": "No molesteu",
+  "Start (hour)": "Inici (hora)",
+  "End (hour)": "Final (hora)",
+  "Phone": "Telèfon",
+  "Unknown number": "Número desconegut",
+  "The phone is ringing": "El telèfon sona",
+  "Calling": "S'està trucant",
+  "On a call": "En una trucada",
+  "Loading …": "S'està carregant …",
+  "missed call": "trucada perduda",
+  "outgoing call": "trucada sortint",
+  "outgoing call, not reached": "trucada sortint, sense resposta",
+  "answered call": "trucada contestada",
+  "No calls recorded yet.": "Encara no hi ha trucades registrades.",
+  "no missed calls": "sense trucades perdudes"
+}

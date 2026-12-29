@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Dei-monitorea",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Box dei-monitorearen integrazioko sentsorea",
+  "Title": "Izenburua",
+  "Compact view": "Ikuspegi trinkoa",
+  "Calls in the list": "Deiak zerrendan",
+  "Days of history": "Historiaren egunak",
+  "Do not disturb": "Ez molestatu",
+  "Start (hour)": "Hasiera (ordua)",
+  "End (hour)": "Amaiera (ordua)",
+  "Phone": "Telefonoa",
+  "Unknown number": "Zenbaki ezezaguna",
+  "The phone is ringing": "Telefonoa jotzen ari da",
+  "Calling": "Deitzen",
+  "On a call": "Deian",
+  "Loading …": "Kargatzen …",
+  "missed call": "galdutako deia",
+  "outgoing call": "egindako deia",
+  "outgoing call, not reached": "egindako deia, erantzunik ez",
+  "answered call": "erantzundako deia",
+  "No calls recorded yet.": "Oraindik ez dago deirik erregistratuta.",
+  "no missed calls": "galdutako deirik ez"
+}

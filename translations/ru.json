@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Монитор звонков",
+  "Sensor of the FRITZ!Box call monitor integration": "Датчик интеграции монитора звонков FRITZ!Box",
+  "Title": "Заголовок",
+  "Compact view": "Компактный вид",
+  "Calls in the list": "Звонков в списке",
+  "Days of history": "Дней истории",
+  "Do not disturb": "Не беспокоить",
+  "Start (hour)": "Начало (час)",
+  "End (hour)": "Конец (час)",
+  "Phone": "Телефон",
+  "Unknown number": "Неизвестный номер",
+  "The phone is ringing": "Телефон звонит",
+  "Calling": "Набор номера",
+  "On a call": "Идёт разговор",
+  "Loading …": "Загрузка …",
+  "missed call": "пропущенный звонок",
+  "outgoing call": "исходящий звонок",
+  "outgoing call, not reached": "исходящий звонок, нет ответа",
+  "answered call": "принятый звонок",
+  "No calls recorded yet.": "Звонков пока нет.",
+  "no missed calls": "нет пропущенных звонков"
+}

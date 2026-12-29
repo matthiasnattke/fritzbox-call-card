@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Монитор на обаждания",
+  "Sensor of the FRITZ!Box call monitor integration": "Сензор от интеграцията за следене на обаждания FRITZ!Box",
+  "Title": "Заглавие",
+  "Compact view": "Компактен изглед",
+  "Calls in the list": "Обаждания в списъка",
+  "Days of history": "Дни история",
+  "Do not disturb": "Не безпокойте",
+  "Start (hour)": "Начало (час)",
+  "End (hour)": "Край (час)",
+  "Phone": "Телефон",
+  "Unknown number": "Непознат номер",
+  "The phone is ringing": "Телефонът звъни",
+  "Calling": "Набиране",
+  "On a call": "В разговор",
+  "Loading …": "Зареждане …",
+  "missed call": "пропуснато обаждане",
+  "outgoing call": "изходящо обаждане",
+  "outgoing call, not reached": "изходящо обаждане, без отговор",
+  "answered call": "прието обаждане",
+  "No calls recorded yet.": "Все още няма записани обаждания.",
+  "no missed calls": "няма пропуснати обаждания"
+}

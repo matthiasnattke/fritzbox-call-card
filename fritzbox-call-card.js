@@ -1,7 +1,24 @@
 /* FRITZ!Box Call Card – current call and call list (answered, dialled, missed) from the FRITZ!Box call monitor integration.
    MIT License – see LICENSE */
 const FCC_VERSION = '1.1.0';
-const FCC_LANG = (h) => { const l = ((h && ((h.locale && h.locale.language) || h.language)) || 'en').slice(0, 2); return l === 'de' ? 'de' : 'en'; };
+// English and German are built in. All other languages of Home Assistant are in fritzbox-call-card-lang.js (made from translations/*.json) and are loaded when needed.
+const FCC_ALIAS = { 'es-419': 'es', gsw: 'de', nn: 'nb', no: 'nb' };
+const FCC_CODES = ['af', 'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'ga', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'lb', 'lt', 'lv', 'mk', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sr-Latn', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
+const FCC_CARDS = new Set(), FCC_WAIT = {};
+const FCC_LOAD = (l) => {
+  if (FCC_WAIT[l]) return;
+  FCC_WAIT[l] = import(new URL('./fritzbox-call-card-lang.js?v=' + FCC_VERSION, import.meta.url)).then((m) => {
+    const x = m.load(l); if (!x) return;
+    FCC_FORM[l] = x.FCC_FORM; FCC_I18N[l] = x.FCC_I18N;
+    FCC_CARDS.forEach((ref) => { const c = ref.deref(); if (!c) { FCC_CARDS.delete(ref); return; } const h = c._hass || c._h; if (h) { c._sig = null; c.hass = h; } });
+  }).catch((e) => console.warn('fritzbox-call-card: language file not loaded, texts stay in English', e));
+};
+const FCC_LANG = (h) => {
+  const w = String((h && ((h.locale && h.locale.language) || h.language)) || 'en'), l = FCC_ALIAS[w] || (FCC_CODES.includes(w) ? w : w.split('-')[0]);
+  if (FCC_I18N[l]) return l;
+  if (FCC_CODES.includes(l)) FCC_LOAD(l);
+  return 'en';
+};
 const FCC_I18N = {
   en: { title: 'Phone', unknown: 'Unknown number', today: 'today', yesterday: 'yesterday', ringing: 'Ringing', silent: ' · phones stay silent', dialing: 'Dialling', talking: 'On a call', loading: 'Loading calls …', missed: 'missed', called: 'called', notReached: 'called, not reached', answered: 'answered', empty: 'No calls recorded yet. The list fills up from the next call on.', newMissed: (n) => `${n} missed`, nothingMissed: 'nothing missed', quietOn: (to, hm) => `🔕 Do not disturb · phones silent until ${hm(to)}`, quietOff: (f, t, hm) => `🔔 Do not disturb daily ${hm(f)}–${hm(t)}` },
   de: { title: 'Telefon', unknown: 'Unbekannte Nummer', today: 'heute', yesterday: 'gestern', ringing: 'Es klingelt', silent: ' · Telefone bleiben stumm', dialing: 'Es wird gewählt', talking: 'Im Gespräch', loading: 'Anrufe werden geladen …', missed: 'verpasst', called: 'angerufen', notReached: 'angerufen, nicht erreicht', answered: 'angenommen', empty: 'Noch keine Anrufe aufgezeichnet. Die Liste füllt sich ab dem nächsten Anruf.', newMissed: (n) => `${n} verpasst`, nothingMissed: 'nichts verpasst', quietOn: (to) => `🔕 Klingelsperre aktiv · Telefone stumm bis ${to} Uhr`, quietOff: (f, t) => `🔔 Klingelsperre täglich ${f}–${t} Uhr` },
@@ -23,15 +40,24 @@ const FCC_SYNC = (h) => {
 };
 // Accessibility: keyboard operation, names for screen readers, visible focus, no motion when the system asks for it.
 const FCC_A11Y = (card, o) => {
+  if (!card._i18n) { card._i18n = true; FCC_CARDS.add(new WeakRef(card)); }
   const root = card.shadowRoot; if (!root || root._a11y) return; root._a11y = true;
-  try { const s = new CSSStyleSheet(); s.replaceSync('@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid var(--primary-color,#03a9f4);outline-offset:-2px}'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, s]; } catch (e) { /* old browser */ }
+  try { const s = new CSSStyleSheet(); s.replaceSync('@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}svg{direction:ltr}:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid var(--primary-color,#03a9f4);outline-offset:-2px}'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, s]; } catch (e) { /* old browser */ }
   const all = (q) => (q ? [...root.querySelectorAll(q)] : []), set = (e, k, v) => { if (v && !e.hasAttribute(k)) e.setAttribute(k, v); }, txt = (e) => (e ? e.textContent.replace(/\s+/g, ' ').trim() : '');
   const foc = () => all('button,a[href],input,select,[tabindex="0"]');
   // Name of a field or group: the label in front of it; for a switch the chosen side.
   const before = (e) => { for (let n = e; n && n !== root; n = n.parentNode) for (let p = n.previousElementSibling; p; p = p.previousElementSibling) if (p.matches(o.label)) return txt(p.querySelector('.on') || p); return ''; };
   const calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   let last = null;
+  // Right-to-left languages: a number and its unit stay together and in their order.
+  const ltr = () => {
+    if (getComputedStyle(card).direction !== 'rtl') return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), l = []; while (w.nextNode()) l.push(w.currentNode);
+    const unit = '(?:°[CF]?|%|mph|km\\/h|m\\/s|kn|Bft|mm|cm|in|hPa|mbar|inHg|mmHg|kPa|psi|kg|g|AM|PM|min|h|s)(?:\\/h)?(?![A-Za-z])(?:\\s?\\/\\s?3\\s?h)?', num = '\\d(?:[\\d.,:/–]*\\d)?'; const re = new RegExp(`(?<![\\w.,])(?:[-+−]?${num}\\s?${unit}|[-+−]${num})|°[CF]`, 'g');
+    l.forEach((n) => { if (/[\d°]/.test(n.data) && !n.data.includes('\u2066') && !n.parentNode.closest('style,svg,option')) n.data = n.data.replace(re, '\u2066$&\u2069'); });
+  };
   const run = () => {
+    ltr();
     all(o.keys).forEach((e) => { if (!e.matches('button,a')) { set(e, 'tabindex', '0'); set(e, 'role', 'button'); } });
     all(o.toggles).forEach((e) => set(e, 'aria-pressed', String(e.classList.contains('on'))));
     all(o.hide).forEach((e) => set(e, 'aria-hidden', 'true'));
@@ -46,7 +72,7 @@ const FCC_A11Y = (card, o) => {
   root.addEventListener('focusin', (e) => { last = { el: e.target, i: foc().indexOf(e.target) }; });
   root.addEventListener('focusout', (e) => { const el = e.target; setTimeout(() => { if (last && last.el === el && el.isConnected) last = null; }); });
   root.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && o.keys && t.matches(o.keys) && !t.matches('button,a')) { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true })); } });
-  new MutationObserver(run).observe(root, { childList: true }); run();
+  new MutationObserver(run).observe(root, { childList: true });  new MutationObserver(ltr).observe(root, { childList: true, subtree: true }); run();
 };
 class FritzboxCallCard extends HTMLElement {
   static getStubConfig(h) { return { entity: Object.keys((h && h.states) || {}).find((i) => fccIs(h, i)) || '' }; }
@@ -136,7 +162,7 @@ ha-card{display:block;padding:14px;overflow:hidden}
 .in .ic{background:rgba(67,185,107,.18);color:#1e8a4c;color:color-mix(in srgb,#1e8a4c 50%,var(--primary-text-color,#212121))}.ou .ic{background:rgba(61,127,196,.18);color:#1f6fb8;color:color-mix(in srgb,#1f6fb8 50%,var(--primary-text-color,#212121))}.ms .ic{background:rgba(229,57,53,.15);color:#c62828;color:color-mix(in srgb,#c62828 50%,var(--primary-text-color,#212121))}
 .a{font-size:14.5px;font-weight:600}.ms .a{color:#c62828;color:color-mix(in srgb,#c62828 50%,var(--primary-text-color,#212121))}.nw .a::after{content:' •'}
 .b{font-size:12px;color:var(--secondary-text-color,#666)}
-.w{font-size:12.5px;text-align:right;white-space:nowrap}.w small{display:block;font-size:11.5px;color:var(--secondary-text-color,#666)}
+.w{font-size:12.5px;text-align:end;white-space:nowrap}.w small{display:block;font-size:11.5px;color:var(--secondary-text-color,#666)}
 .em{font-size:13.5px;color:var(--secondary-text-color,#666);padding:4px 0}
 .qt{margin-top:8px;font-size:12.5px;color:var(--secondary-text-color,#666);border-radius:9px;padding:6px 10px;background:rgba(127,127,127,.10)}.qt.on{background:rgba(92,107,192,.16);color:#3f51b5;color:color-mix(in srgb,#3f51b5 50%,var(--primary-text-color,#212121));font-weight:600}
 </style><ha-card><div class="hd"><div class="tt">${esc(c.title || T.title)}</div>${hd}</div>${live}${body}${q ? `<div class="qt${qon ? ' on' : ''}">${qon ? T.quietOn(q.to, hm) : T.quietOff(q.from, q.to, hm)}</div>` : ''}</ha-card>`;
@@ -149,3 +175,4 @@ if (!customElements.get('fritzbox-call-card')) customElements.define('fritzbox-c
 window.customCards = window.customCards || [];
 if (!window.customCards.some((c) => c.type === 'fritzbox-call-card')) window.customCards.push({ type: 'fritzbox-call-card', name: 'FRITZ!Box Call Card', description: 'Current call and call list from the FRITZ!Box call monitor', getEntitySuggestion: (h, id) => (!fccIs(h, id) ? null : FCC_LANG(h) === 'de' ? [{ label: 'Liste', config: { type: 'custom:fritzbox-call-card', entity: id } }, { label: 'Kompakt', config: { type: 'custom:fritzbox-call-card', entity: id, compact: true } }] : [{ label: 'List', config: { type: 'custom:fritzbox-call-card', entity: id } }, { label: 'Compact', config: { type: 'custom:fritzbox-call-card', entity: id, compact: true } }]) });
 console.info(`%c FRITZBOX-CALL-CARD %c ${FCC_VERSION} `, 'color:#fff;background:#d63b36;font-weight:700', 'color:#d63b36;background:#fff');
+{ const el = document.querySelector('home-assistant'); if (el && el.hass) FCC_LANG(el.hass); }

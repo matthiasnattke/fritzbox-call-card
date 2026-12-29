@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Monitori i thirrjeve",
+  "Sensor of the FRITZ!Box call monitor integration": "Sensori i integrimit të monitorit të thirrjeve FRITZ!Box",
+  "Title": "Titulli",
+  "Compact view": "Pamje kompakte",
+  "Calls in the list": "Thirrje në listë",
+  "Days of history": "Ditë historiku",
+  "Do not disturb": "Mos shqetëso",
+  "Start (hour)": "Fillimi (ora)",
+  "End (hour)": "Fundi (ora)",
+  "Phone": "Telefoni",
+  "Unknown number": "Numër i panjohur",
+  "The phone is ringing": "Telefoni po bie",
+  "Calling": "Po telefonohet",
+  "On a call": "Në bisedë",
+  "Loading …": "Po ngarkohet …",
+  "missed call": "thirrje e humbur",
+  "outgoing call": "thirrje dalëse",
+  "outgoing call, not reached": "thirrje dalëse, pa përgjigje",
+  "answered call": "thirrje e përgjigjur",
+  "No calls recorded yet.": "Ende nuk ka thirrje të regjistruara.",
+  "no missed calls": "nuk ka thirrje të humbura"
+}

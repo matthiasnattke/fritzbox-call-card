@@ -1,0 +1,23 @@
+{
+  "Call monitor": "מוניטור שיחות",
+  "Sensor of the FRITZ!Box call monitor integration": "חיישן של אינטגרציית מוניטור השיחות FRITZ!Box",
+  "Title": "כותרת",
+  "Compact view": "תצוגה קומפקטית",
+  "Calls in the list": "שיחות ברשימה",
+  "Days of history": "ימי היסטוריה",
+  "Do not disturb": "נא לא להפריע",
+  "Start (hour)": "התחלה (שעה)",
+  "End (hour)": "סיום (שעה)",
+  "Phone": "טלפון",
+  "Unknown number": "מספר לא מוכר",
+  "The phone is ringing": "הטלפון מצלצל",
+  "Calling": "מחייג",
+  "On a call": "בשיחה",
+  "Loading …": "בטעינה …",
+  "missed call": "שיחה שלא נענתה",
+  "outgoing call": "שיחה יוצאת",
+  "outgoing call, not reached": "שיחה יוצאת, אין מענה",
+  "answered call": "שיחה שנענתה",
+  "No calls recorded yet.": "עדיין לא נרשמו שיחות.",
+  "no missed calls": "אין שיחות שלא נענו"
+}

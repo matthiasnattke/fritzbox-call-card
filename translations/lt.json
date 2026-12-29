@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Skambučių stebėjimas",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Box skambučių stebėjimo integracijos jutiklis",
+  "Title": "Pavadinimo eilutė",
+  "Compact view": "Glaustas vaizdas",
+  "Calls in the list": "Skambučių sąraše",
+  "Days of history": "Istorijos dienos",
+  "Do not disturb": "Netrukdyti",
+  "Start (hour)": "Pradžia (valanda)",
+  "End (hour)": "Pabaiga (valanda)",
+  "Phone": "Telefonas",
+  "Unknown number": "Nežinomas numeris",
+  "The phone is ringing": "Telefonas skamba",
+  "Calling": "Skambinama",
+  "On a call": "Vyksta pokalbis",
+  "Loading …": "Įkeliama …",
+  "missed call": "praleistas skambutis",
+  "outgoing call": "išeinantis skambutis",
+  "outgoing call, not reached": "išeinantis skambutis, neatsiliepta",
+  "answered call": "atsilieptas skambutis",
+  "No calls recorded yet.": "Skambučių dar neužregistruota.",
+  "no missed calls": "nėra praleistų skambučių"
+}

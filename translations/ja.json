@@ -1,0 +1,23 @@
+{
+  "Call monitor": "通話モニター",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Box 通話モニター統合のセンサー",
+  "Title": "タイトル",
+  "Compact view": "コンパクト表示",
+  "Calls in the list": "一覧の通話数",
+  "Days of history": "履歴の日数",
+  "Do not disturb": "おやすみモード",
+  "Start (hour)": "開始 (時)",
+  "End (hour)": "終了 (時)",
+  "Phone": "電話",
+  "Unknown number": "不明な番号",
+  "The phone is ringing": "電話が鳴っています",
+  "Calling": "発信中",
+  "On a call": "通話中",
+  "Loading …": "読み込み中 …",
+  "missed call": "不在着信",
+  "outgoing call": "発信",
+  "outgoing call, not reached": "発信、応答なし",
+  "answered call": "応答した着信",
+  "No calls recorded yet.": "まだ通話の記録はありません。",
+  "no missed calls": "不在着信なし"
+}

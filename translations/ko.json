@@ -1,0 +1,23 @@
+{
+  "Call monitor": "통화 모니터",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Box 통화 모니터 통합구성요소의 센서",
+  "Title": "제목",
+  "Compact view": "간단히 보기",
+  "Calls in the list": "목록의 통화 수",
+  "Days of history": "기록 일수",
+  "Do not disturb": "방해 금지",
+  "Start (hour)": "시작 (시)",
+  "End (hour)": "종료 (시)",
+  "Phone": "전화",
+  "Unknown number": "알 수 없는 번호",
+  "The phone is ringing": "전화가 울립니다",
+  "Calling": "전화 거는 중",
+  "On a call": "통화 중",
+  "Loading …": "불러오는 중 …",
+  "missed call": "부재중 전화",
+  "outgoing call": "발신 전화",
+  "outgoing call, not reached": "발신 전화, 응답 없음",
+  "answered call": "받은 전화",
+  "No calls recorded yet.": "아직 기록된 통화가 없습니다.",
+  "no missed calls": "부재중 전화 없음"
+}

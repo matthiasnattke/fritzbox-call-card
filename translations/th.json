@@ -1,0 +1,23 @@
+{
+  "Call monitor": "เฝ้าดูสายโทร",
+  "Sensor of the FRITZ!Box call monitor integration": "เซ็นเซอร์ของการเชื่อมต่อเฝ้าดูสายโทร FRITZ!Box",
+  "Title": "หัวเรื่อง",
+  "Compact view": "มุมมองกะทัดรัด",
+  "Calls in the list": "จำนวนสายในรายการ",
+  "Days of history": "จำนวนวันย้อนหลัง",
+  "Do not disturb": "ห้ามรบกวน",
+  "Start (hour)": "เริ่ม (ชั่วโมง)",
+  "End (hour)": "สิ้นสุด (ชั่วโมง)",
+  "Phone": "โทรศัพท์",
+  "Unknown number": "หมายเลขไม่รู้จัก",
+  "The phone is ringing": "โทรศัพท์กำลังดัง",
+  "Calling": "กำลังโทรออก",
+  "On a call": "กำลังคุยสาย",
+  "Loading …": "กำลังโหลด …",
+  "missed call": "สายที่ไม่ได้รับ",
+  "outgoing call": "สายโทรออก",
+  "outgoing call, not reached": "สายโทรออก ไม่มีผู้รับ",
+  "answered call": "สายที่รับแล้ว",
+  "No calls recorded yet.": "ยังไม่มีบันทึกการโทร",
+  "no missed calls": "ไม่มีสายที่ไม่ได้รับ"
+}

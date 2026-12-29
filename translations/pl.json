@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Monitor połączeń",
+  "Sensor of the FRITZ!Box call monitor integration": "Czujnik integracji monitora połączeń FRITZ!Box",
+  "Title": "Tytuł",
+  "Compact view": "Widok kompaktowy",
+  "Calls in the list": "Połączenia na liście",
+  "Days of history": "Dni historii",
+  "Do not disturb": "Nie przeszkadzać",
+  "Start (hour)": "Początek (godzina)",
+  "End (hour)": "Koniec (godzina)",
+  "Phone": "Telefon",
+  "Unknown number": "Nieznany numer",
+  "The phone is ringing": "Telefon dzwoni",
+  "Calling": "Łączenie",
+  "On a call": "W trakcie rozmowy",
+  "Loading …": "Wczytywanie …",
+  "missed call": "nieodebrane połączenie",
+  "outgoing call": "połączenie wychodzące",
+  "outgoing call, not reached": "połączenie wychodzące, brak odpowiedzi",
+  "answered call": "odebrane połączenie",
+  "No calls recorded yet.": "Nie zapisano jeszcze żadnych połączeń.",
+  "no missed calls": "brak nieodebranych połączeń"
+}

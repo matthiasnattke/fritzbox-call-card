@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Монітор дзвінків",
+  "Sensor of the FRITZ!Box call monitor integration": "Датчик інтеграції монітора дзвінків FRITZ!Box",
+  "Title": "Заголовок",
+  "Compact view": "Компактний вигляд",
+  "Calls in the list": "Дзвінків у списку",
+  "Days of history": "Днів історії",
+  "Do not disturb": "Не турбувати",
+  "Start (hour)": "Початок (година)",
+  "End (hour)": "Кінець (година)",
+  "Phone": "Телефон",
+  "Unknown number": "Невідомий номер",
+  "The phone is ringing": "Телефон дзвонить",
+  "Calling": "Набір номера",
+  "On a call": "Триває розмова",
+  "Loading …": "Завантаження …",
+  "missed call": "пропущений дзвінок",
+  "outgoing call": "вихідний дзвінок",
+  "outgoing call, not reached": "вихідний дзвінок, немає відповіді",
+  "answered call": "прийнятий дзвінок",
+  "No calls recorded yet.": "Дзвінків поки немає.",
+  "no missed calls": "немає пропущених дзвінків"
+}

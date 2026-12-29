@@ -1,0 +1,23 @@
+{
+  "Call monitor": "Παρακολούθηση κλήσεων",
+  "Sensor of the FRITZ!Box call monitor integration": "Αισθητήρας της ενσωμάτωσης παρακολούθησης κλήσεων FRITZ!Box",
+  "Title": "Τίτλος",
+  "Compact view": "Συμπαγής προβολή",
+  "Calls in the list": "Κλήσεις στη λίστα",
+  "Days of history": "Ημέρες ιστορικού",
+  "Do not disturb": "Μην ενοχλείτε",
+  "Start (hour)": "Αρχή (ώρα)",
+  "End (hour)": "Τέλος (ώρα)",
+  "Phone": "Τηλέφωνο",
+  "Unknown number": "Άγνωστος αριθμός",
+  "The phone is ringing": "Το τηλέφωνο χτυπά",
+  "Calling": "Κλήση σε εξέλιξη",
+  "On a call": "Σε συνομιλία",
+  "Loading …": "Φόρτωση …",
+  "missed call": "αναπάντητη κλήση",
+  "outgoing call": "εξερχόμενη κλήση",
+  "outgoing call, not reached": "εξερχόμενη κλήση, χωρίς απάντηση",
+  "answered call": "απαντημένη κλήση",
+  "No calls recorded yet.": "Δεν έχουν καταγραφεί ακόμη κλήσεις.",
+  "no missed calls": "χωρίς αναπάντητες κλήσεις"
+}

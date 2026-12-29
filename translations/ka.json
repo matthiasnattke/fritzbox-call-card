@@ -1,0 +1,23 @@
+{
+  "Call monitor": "ზარების მონიტორი",
+  "Sensor of the FRITZ!Box call monitor integration": "FRITZ!Box ზარების მონიტორის ინტეგრაციის სენსორი",
+  "Title": "სათაური",
+  "Compact view": "კომპაქტური ხედი",
+  "Calls in the list": "ზარები სიაში",
+  "Days of history": "ისტორიის დღეები",
+  "Do not disturb": "არ შემაწუხოთ",
+  "Start (hour)": "დასაწყისი (საათი)",
+  "End (hour)": "დასასრული (საათი)",
+  "Phone": "ტელეფონი",
+  "Unknown number": "უცნობი ნომერი",
+  "The phone is ringing": "ტელეფონი რეკავს",
+  "Calling": "იკრიფება ნომერი",
+  "On a call": "მიმდინარეობს საუბარი",
+  "Loading …": "იტვირთება …",
+  "missed call": "გამოტოვებული ზარი",
+  "outgoing call": "გამავალი ზარი",
+  "outgoing call, not reached": "გამავალი ზარი, პასუხი არ არის",
+  "answered call": "მიღებული ზარი",
+  "No calls recorded yet.": "ზარები ჯერ არ არის ჩაწერილი.",
+  "no missed calls": "გამოტოვებული ზარები არ არის"
+}
