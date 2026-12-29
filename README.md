@@ -52,6 +52,9 @@ All common options can be set in the **visual editor**. From Home Assistant 2026
 | `compact` | Smaller layout |
 | `days` | How many days of history to read (default 10) |
 | `quiet` | Do-not-disturb hours, e.g. `{from: 23, to: 7}` |
+| `history` | More call monitor sensors whose calls are shown in the same list, e.g. a second phone book. A call reported by two monitors appears once |
+| `phonebook` | Sensor with an attribute `book` that assigns names to numbers (see below) |
+| `missed_flag` | `input_boolean` for missed calls (see below) |
 
 ```yaml
 type: custom:fritzbox-call-card
@@ -62,9 +65,44 @@ quiet: {from: 23, to: 7}
 
 **No names shown?** The call monitor looks numbers up exactly as they are stored in the phone book. If your contacts are stored as `+49 …` but calls arrive as `0…`, add the prefixes in the integration options (*Settings → Devices & services → FRITZ!Box call monitor → Configure*), e.g. `+49, 0049`.
 
+### Missed calls on all devices
+
+Without `missed_flag`, every browser remembers on its own which missed calls you have seen. With a helper of the type *Toggle*, the note disappears on **all** devices as soon as somebody taps it. The card only switches the helper off; this automation switches it on:
+
+```yaml
+alias: Missed call
+triggers:
+  - trigger: state
+    entity_id: sensor.fritz_box_call_monitor_phone_book
+    from: ringing
+    to: idle
+actions:
+  - action: input_boolean.turn_on
+    target:
+      entity_id: input_boolean.missed_call
+```
+
+You can use the same helper in the visibility settings of a card, so that it only appears after a missed call.
+
+### Own phone book
+
+If the call monitor does not know a name, the card can look it up in any sensor that has an attribute `book` with numbers and names, for example a template sensor:
+
+```yaml
+template:
+  - sensor:
+      - name: Phone names
+        state: "ok"
+        attributes:
+          book: >
+            {{ {'+49 30 123456': 'Anna Example', '030 654321': 'Dentist'} }}
+```
+
+The spelling of the numbers does not matter: `+49 30 …`, `0049 30 …` and `030 …` are the same number (according to the country set in Home Assistant). Anyone who can open the dashboard can also read this attribute.
+
 ## Deutsch
 
-Laufender Anruf und Anrufliste aus dem FRITZ!Box-Anrufmonitor: klingelt, im Gespräch, wählt; Liste mit angenommen, angerufen, nicht erreicht und verpasst, Name aus dem Telefonbuch, Dauer und Zeit. Optional mit Hinweis auf die Klingelsperre.
+Laufender Anruf und Anrufliste aus dem FRITZ!Box-Anrufmonitor: klingelt, im Gespräch, wählt; Liste mit angenommen, angerufen, nicht erreicht und verpasst, Name aus dem Telefonbuch, Dauer und Zeit. Optional mit Hinweis auf die Klingelsperre, eigenem Telefonbuch (`phonebook`), weiteren Anrufmonitoren (`history`) und einem Schalter für verpasste Anrufe, der auf allen Geräten gilt (`missed_flag`).
 
 ## Accessibility and languages
 

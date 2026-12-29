@@ -1,6 +1,6 @@
 /* FRITZ!Box Call Card – current call and call list (answered, dialled, missed) from the FRITZ!Box call monitor integration.
    MIT License – see LICENSE */
-const FCC_VERSION = '1.1.0';
+const FCC_VERSION = '1.2.0';
 // English and German are built in. All other languages of Home Assistant are in fritzbox-call-card-lang.js (made from translations/*.json) and are loaded when needed.
 const FCC_ALIAS = { 'es-419': 'es', gsw: 'de', nn: 'nb', no: 'nb' };
 const FCC_CODES = ['af', 'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'ga', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'lb', 'lt', 'lv', 'mk', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sr-Latn', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
@@ -26,8 +26,8 @@ const FCC_I18N = {
 // Labels of the visual editor follow the language of the Home Assistant user.
 const FCC_UI = (o) => { const el = document.querySelector('home-assistant'); return o[FCC_LANG(el && el.hass)]; };
 const FCC_FORM = {
-  en: { entity: 'Call monitor', entity_: 'Sensor of the FRITZ!Box call monitor integration', title: 'Title', compact: 'Compact', max: 'Calls in the list', days: 'Days of history', quiet: 'Do not disturb', from: 'From (hour)', to: 'Until (hour)' },
-  de: { entity: 'Anrufmonitor', entity_: 'Sensor der Integration FRITZ!Box-Anrufmonitor', title: 'Titel', compact: 'Kompakt', max: 'Anrufe in der Liste', days: 'Tage im Verlauf', quiet: 'Klingelsperre', from: 'Von (Stunde)', to: 'Bis (Stunde)' },
+  en: { entity: 'Call monitor', entity_: 'Sensor of the FRITZ!Box call monitor integration', title: 'Title', compact: 'Compact', max: 'Calls in the list', days: 'Days of history', quiet: 'Do not disturb', from: 'From (hour)', to: 'Until (hour)', phonebook: 'Phone book', phonebook_: 'Sensor with the attribute “book”: names for phone numbers', history: 'More call monitors', missed_flag: 'Switch for missed calls', missed_flag_: 'Tapping the note turns it off for all devices' },
+  de: { entity: 'Anrufmonitor', entity_: 'Sensor der Integration FRITZ!Box-Anrufmonitor', title: 'Titel', compact: 'Kompakt', max: 'Anrufe in der Liste', days: 'Tage im Verlauf', quiet: 'Klingelsperre', from: 'Von (Stunde)', to: 'Bis (Stunde)', phonebook: 'Telefonbuch', phonebook_: 'Sensor mit dem Attribut „book“: Namen zu Rufnummern', history: 'Weitere Anrufmonitore', missed_flag: 'Schalter für verpasste Anrufe', missed_flag_: 'Tippen auf den Hinweis schaltet ihn für alle Geräte aus' },
 };
 const fccIs = (h, id) => { const s = h && h.states && h.states[id], e = h && h.entities && h.entities[id], o = (s && s.attributes && s.attributes.options) || []; return !!s && id.startsWith('sensor.') && ((e && e.platform === 'fritzbox_callmonitor') || ['ringing', 'dialing', 'talking', 'idle'].every((x) => o.includes(x))); };
 // Numbers and times follow the user's Home Assistant profile (number format, 12/24 hours).
@@ -74,6 +74,8 @@ const FCC_A11Y = (card, o) => {
   root.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && o.keys && t.matches(o.keys) && !t.matches('button,a')) { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true })); } });
   new MutationObserver(run).observe(root, { childList: true });  new MutationObserver(ltr).observe(root, { childList: true, subtree: true }); run();
 };
+// Country code and the prefix it stands for within the country (country as set in Home Assistant).
+const FCC_CC = { DE: ['49', '0'], AT: ['43', '0'], CH: ['41', '0'], NL: ['31', '0'], BE: ['32', '0'], FR: ['33', '0'], GB: ['44', '0'], IT: ['39', ''], LU: ['352', ''], ES: ['34', ''], PL: ['48', ''] };
 class FritzboxCallCard extends HTMLElement {
   static getStubConfig(h) { return { entity: Object.keys((h && h.states) || {}).find((i) => fccIs(h, i)) || '' }; }
   static getConfigForm() {
@@ -84,6 +86,9 @@ class FritzboxCallCard extends HTMLElement {
         { name: 'title', selector: { text: {} } },
         { name: 'compact', selector: { boolean: {} } },
         { name: '', type: 'grid', schema: [{ name: 'max', selector: { number: { mode: 'box', min: 1, max: 100 } } }, { name: 'days', selector: { number: { mode: 'box', min: 1, max: 60 } } }] },
+        { name: 'history', selector: { entity: { multiple: true, filter: { domain: 'sensor' } } } },
+        { name: 'phonebook', selector: { entity: { filter: { domain: 'sensor' } } } },
+        { name: 'missed_flag', selector: { entity: { filter: { domain: 'input_boolean' } } } },
         { name: 'quiet', type: 'expandable', title: T.quiet, schema: [{ name: '', type: 'grid', schema: ['from', 'to'].map((name) => ({ name, selector: { number: { mode: 'box', min: 0, max: 24 } } })) }] },
       ],
       computeLabel: (s) => T[s.name], computeHelper: (s) => T[s.name + '_'],
@@ -97,25 +102,48 @@ class FritzboxCallCard extends HTMLElement {
 
   set hass(h) { FCC_SYNC(h);
     this._hass = h;
-    const s = h.states[this._c.entity], sig = (s ? s.state + s.last_updated : '-') + FCC_LANG(h);
+    const s = h.states[this._c.entity], f = this._flag(), pb = h.states[this._c.phonebook], sig = (s ? s.state + s.last_updated : '-') + FCC_LANG(h) + (f ? f.state + f.last_changed : '') + (pb ? pb.last_updated : '');
     if (sig !== this._st) { const was = this._st; this._st = sig; this._render(); if (!was || (s && s.state === 'idle')) this._load(true); }
     this._load();
+  }
+
+  // Switch for missed calls (optional): set by an automation, reset from the card on any device.
+  _flag() { const i = this._c.missed_flag; return typeof i === 'string' && i.startsWith('input_boolean.') ? this._hass.states[i] : undefined; }
+  // One form for all spellings of a number: national with 0, other countries with 00.
+  _nz(n) {
+    let x = String(n == null ? '' : n).replace('(0)', '').replace(/[^\d+]/g, ''); const cc = FCC_CC[(this._hass.config && this._hass.config.country) || ''];
+    if (x.startsWith('+')) x = '00' + x.slice(1);
+    return cc && x.startsWith('00' + cc[0]) ? cc[1] + x.slice(2 + cc[0].length) : x;
+  }
+  // Names from the attribute `book` of the phone book sensor: { "number": "name" }.
+  _name(num) {
+    const p = this._hass.states[this._c.phonebook], b = p && p.attributes && p.attributes.book;
+    if (!b || typeof b !== 'object' || !num) return '';
+    if (this._pbs !== b) { this._pbs = b; this._pbm = new Map(Object.keys(b).map((k) => [this._nz(k), b[k]])); }
+    const n = this._pbm.get(this._nz(num)); return typeof n === 'string' ? n : '';
   }
 
   async _load(force) {
     if (this._busy || (!force && Date.now() - (this._t || 0) < 600000) || !this._hass.callWS) return;
     this._busy = true;
     try {
-      const c = this._c, now = new Date(), r = await this._hass.callWS({ type: 'history/history_during_period', start_time: new Date(now.getTime() - (c.days || 10) * 86400e3).toISOString(), end_time: now.toISOString(), entity_ids: [c.entity], minimal_response: false, no_attributes: false, significant_changes_only: false });
-      const rows = (r && r[c.entity]) || [], nm = (v) => (v && !['unknown', 'Unknown', 'None', ''].includes(String(v)) ? String(v) : ''), calls = []; let cur = null;
-      rows.forEach((x) => {
-        const s = x.s != null ? x.s : x.state, a = x.a || x.attributes || {}, t = x.lu != null ? x.lu * 1000 : new Date(x.last_updated || x.last_changed).getTime();
-        if (s === 'ringing') cur = { dir: 'in', num: nm(a.from), name: nm(a.from_name), t, ans: false };
-        else if (s === 'dialing') cur = { dir: 'out', num: nm(a.to), name: nm(a.to_name), t, ans: false };
-        else if (s === 'talking') { if (!cur) cur = { dir: 'in', num: nm(a.with), name: nm(a.with_name), t }; cur.ans = true; if (!cur.name) cur.name = nm(a.with_name); if (!cur.num) cur.num = nm(a.with); }
-        else if (s === 'idle' && cur) { cur.dur = Number(a.duration) || 0; calls.push(cur); cur = null; }
+      const c = this._c, now = new Date(), ids = [...new Set([c.entity].concat(c.history || []))].filter((i) => typeof i === 'string' && i);
+      const r = await this._hass.callWS({ type: 'history/history_during_period', start_time: new Date(now.getTime() - (c.days || 10) * 86400e3).toISOString(), end_time: now.toISOString(), entity_ids: ids, minimal_response: false, no_attributes: false, significant_changes_only: false });
+      const nm = (v) => (v && !['unknown', 'Unknown', 'None', ''].includes(String(v)) ? String(v) : ''), calls = [];
+      ids.forEach((id) => {
+        let cur = null;
+        ((r && r[id]) || []).forEach((x) => {
+          const s = x.s != null ? x.s : x.state, a = x.a || x.attributes || {}, t = x.lu != null ? x.lu * 1000 : new Date(x.last_updated || x.last_changed).getTime();
+          if (s === 'ringing') cur = { dir: 'in', num: nm(a.from), name: nm(a.from_name), t, ans: false };
+          else if (s === 'dialing') cur = { dir: 'out', num: nm(a.to), name: nm(a.to_name), t, ans: false };
+          else if (s === 'talking') { if (!cur) cur = { dir: 'in', num: nm(a.with), name: nm(a.with_name), t }; cur.ans = true; if (!cur.name) cur.name = nm(a.with_name); if (!cur.num) cur.num = nm(a.with); }
+          else if (s === 'idle' && cur) { cur.dur = Number(a.duration) || 0; calls.push(cur); cur = null; }
+        });
       });
-      this._calls = calls.reverse(); this._t = Date.now();
+      // Two monitors of the same box report the same call: keep the one that knows the name.
+      calls.sort((p, q) => q.t - p.t);
+      this._calls = calls.filter((x, i) => { const y = calls.slice(0, i).find((z) => z.dir === x.dir && Math.abs(z.t - x.t) < 5000 && this._nz(z.num) === this._nz(x.num)); if (y) { if (!y.name) y.name = x.name; if (x.ans && !y.ans) { y.ans = true; y.dur = x.dur; } } return !y; });
+      this._t = Date.now();
     } catch (e) { this._t = Date.now() - 540000; if (!this._calls) this._calls = []; }
     this._busy = false; this._render();
   }
@@ -129,7 +157,8 @@ class FritzboxCallCard extends HTMLElement {
     const s = h.states[c.entity], a = (s && s.attributes) || {};
     const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
     const nm = (v) => (v && !['unknown', 'Unknown', 'None', ''].includes(String(v)) ? String(v) : '');
-    const who = (name, num) => (name ? esc(name) : num ? esc(num) : T.unknown);
+    const iso = (num) => '\u2066' + esc(num) + '\u2069'; // numbers keep their order in right-to-left languages
+    const who = (name0, num) => ((name) => (name ? esc(name) : num ? iso(num) : T.unknown))(name0 || this._name(num));
     const mmss = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
     const when = (t) => { const d = new Date(t), d0 = new Date(); d0.setHours(0, 0, 0, 0); const n = Math.round((new Date(d).setHours(0, 0, 0, 0) - d0.getTime()) / 86400e3), hm = d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', ...FCC_F.t }); return (n === 0 ? T.today : n === -1 ? T.yesterday : d.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'numeric' })) + ' ' + hm; };
     const hm = (x) => new Date(2024, 0, 1, x).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', ...FCC_F.t });
@@ -137,25 +166,25 @@ class FritzboxCallCard extends HTMLElement {
     const qh = (v) => { const n = Number(v); return Number.isInteger(n) && n >= 0 && n <= 24 ? n : null; }, q = c.quiet && qh(c.quiet.from) != null && qh(c.quiet.to) != null ? { from: qh(c.quiet.from), to: qh(c.quiet.to) } : null, hr = new Date().getHours(), qon = !!q && (q.from > q.to ? hr >= q.from || hr < q.to : hr >= q.from && hr < q.to);
     if (s && !['idle', 'unavailable', 'unknown'].includes(s.state)) {
       const since = Math.max(0, (Date.now() - new Date(s.last_changed || s.last_updated).getTime()) / 1000);
-      if (s.state === 'ringing') live = `<div class="lv ring"><span class="li">📞</span><div><b>${T.ringing}${qon ? T.silent : ''}</b><span>${who(nm(a.from_name), nm(a.from))}${nm(a.from_name) && nm(a.from) ? ' · ' + esc(a.from) : ''}</span></div><i>${mmss(since)}</i></div>`;
+      if (s.state === 'ringing') live = `<div class="lv ring"><span class="li">📞</span><div><b>${T.ringing}${qon ? T.silent : ''}</b><span>${who(nm(a.from_name), nm(a.from))}${(nm(a.from_name) || this._name(nm(a.from))) && nm(a.from) ? ' · ' + iso(a.from) : ''}</span></div><i>${mmss(since)}</i></div>`;
       else if (s.state === 'dialing') live = `<div class="lv dial"><span class="li">📱</span><div><b>${T.dialing}</b><span>${who(nm(a.to_name), nm(a.to))}</span></div><i>${mmss(since)}</i></div>`;
       else live = `<div class="lv talk"><span class="li">🗣️</span><div><b>${T.talking}</b><span>${who(nm(a.with_name), nm(a.with))}</span></div><i>${mmss(since)}</i></div>`;
     }
-    const calls = this._calls, seen = this._seen(), missed = (calls || []).filter((x) => x.dir === 'in' && !x.ans), fresh = missed.filter((x) => x.t > seen);
+    const calls = this._calls, flag = this._flag(), on = !!flag && flag.state === 'on', since = flag ? new Date(flag.last_changed).getTime() || 0 : 0, seen = Math.max(this._seen(), on ? since - 300000 : since), missed = (calls || []).filter((x) => x.dir === 'in' && !x.ans), fresh = missed.filter((x) => x.t > seen);
     let body = `<div class="em">${T.loading}</div>`;
     if (calls) {
       const list = calls.slice(0, c.max || (c.compact ? 4 : 15));
-      body = list.length ? list.map((x) => { const miss = x.dir === 'in' && !x.ans, cls = miss ? 'ms' : x.dir === 'out' ? 'ou' : 'in'; return `<div class="r ${cls}${miss && x.t > seen ? ' nw' : ''}"><span class="ic">${miss ? '✕' : x.dir === 'out' ? '↗' : '↙'}</span><div><div class="a">${who(x.name, x.num)}</div><div class="b">${miss ? T.missed : x.dir === 'out' ? (x.ans ? T.called : T.notReached) : T.answered}${x.name && x.num ? ' · ' + esc(x.num) : ''}</div></div><div class="w">${when(x.t)}${x.ans && x.dur ? `<small>${mmss(x.dur)} min</small>` : ''}</div></div>`; }).join('') : `<div class="em">${T.empty}</div>`;
+      body = list.length ? list.map((x) => { const miss = x.dir === 'in' && !x.ans, cls = miss ? 'ms' : x.dir === 'out' ? 'ou' : 'in'; return `<div class="r ${cls}${miss && x.t > seen ? ' nw' : ''}"><span class="ic">${miss ? '✕' : x.dir === 'out' ? '↗' : '↙'}</span><div><div class="a">${who(x.name, x.num)}</div><div class="b">${miss ? T.missed : x.dir === 'out' ? (x.ans ? T.called : T.notReached) : T.answered}${(x.name || this._name(x.num)) && x.num ? ' · ' + iso(x.num) : ''}</div></div><div class="w">${when(x.t)}${x.ans && x.dur ? `<small>${mmss(x.dur)} min</small>` : ''}</div></div>`; }).join('') : `<div class="em">${T.empty}</div>`;
     }
-    const hd = fresh.length ? `<span class="pl no">${T.newMissed(fresh.length)}</span>` : calls && calls.length ? `<span class="pl ok">${T.nothingMissed}</span>` : '';
+    const hd = fresh.length || on ? `<span class="pl no">${fresh.length ? T.newMissed(fresh.length) : T.missed}</span>` : calls && calls.length ? `<span class="pl ok">${T.nothingMissed}</span>` : '';
     this.shadowRoot.innerHTML = `<style>
 ha-card{display:block;padding:14px;overflow:hidden}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.tt{font-size:20px}
 .pl{font-size:12px;padding:3px 10px;border-radius:99px}.pl.no{background:rgba(229,57,53,.15);color:#c62828;color:color-mix(in srgb,#c62828 50%,var(--primary-text-color,#212121));cursor:pointer}.pl.ok{background:rgba(67,185,107,.16);color:#1e8a4c;color:color-mix(in srgb,#1e8a4c 50%,var(--primary-text-color,#212121))}
 .lv{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border-radius:14px;padding:12px;margin-bottom:8px;color:#fff}
-.lv.ring{background:#d63b36;animation:rg 1s ease-in-out infinite}.lv.talk{background:#2e9b57}.lv.dial{background:#3d7fc4}
-@keyframes rg{50%{background:#f0625d}}
-.li{font-size:24px}.lv b{display:block;font-size:13px;font-weight:600;opacity:.9}.lv span{font-size:17px;font-weight:600}.lv i{font-style:normal;font-variant-numeric:tabular-nums;font-size:14px}
+.lv.ring{background:#c62828;animation:rg 1s ease-in-out infinite}.lv.talk{background:#2e9b57}.lv.dial{background:#3d7fc4}
+@keyframes rg{50%{background:#8e1b1b}}
+.li{font-size:24px}.lv b{display:block;font-size:13px;font-weight:600}.lv span{font-size:17px;font-weight:600}.lv i{font-style:normal;font-variant-numeric:tabular-nums;font-size:14px}
 .r{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--divider-color,#e3e3e3)}
 .r:first-of-type{border-top:none}
 .ic{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
@@ -166,7 +195,7 @@ ha-card{display:block;padding:14px;overflow:hidden}
 .em{font-size:13.5px;color:var(--secondary-text-color,#666);padding:4px 0}
 .qt{margin-top:8px;font-size:12.5px;color:var(--secondary-text-color,#666);border-radius:9px;padding:6px 10px;background:rgba(127,127,127,.10)}.qt.on{background:rgba(92,107,192,.16);color:#3f51b5;color:color-mix(in srgb,#3f51b5 50%,var(--primary-text-color,#212121));font-weight:600}
 </style><ha-card><div class="hd"><div class="tt">${esc(c.title || T.title)}</div>${hd}</div>${live}${body}${q ? `<div class="qt${qon ? ' on' : ''}">${qon ? T.quietOn(q.to, hm) : T.quietOff(q.from, q.to, hm)}</div>` : ''}</ha-card>`;
-    const mark = () => { try { localStorage.setItem(this._key(), String(Date.now())); } catch (e) { /* no storage */ } this._render(); };
+    const mark = () => { try { localStorage.setItem(this._key(), String(Date.now())); } catch (e) { /* no storage */ } const g = this._flag(); if (g && g.state === 'on') h.callService('input_boolean', 'turn_off', { entity_id: c.missed_flag }); this._render(); };
     const p = this.shadowRoot.querySelector('.pl.no'); if (p) p.addEventListener('click', mark);
     this.shadowRoot.querySelectorAll('.r.nw').forEach((e) => e.addEventListener('click', mark));
   }
