@@ -24,5 +24,6 @@
   "outgoing call, not reached": "kimenő hívás, nincs válasz",
   "answered call": "fogadott hívás",
   "No calls recorded yet.": "Még nincs rögzített hívás.",
-  "no missed calls": "nincs nem fogadott hívás"
+  "no missed calls": "nincs nem fogadott hívás",
+  "seen": "láttam"
 }

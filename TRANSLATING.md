@@ -43,65 +43,65 @@ Home Assistant variants without a file of their own use a related language: Engl
 <!-- table:start -->
 | Code | Language | Texts | Checked by a native speaker |
 |---|---|---|---|
-| [`af`](translations/af.json) | Afrikaans | 26 of 26 | not yet – [be the first](../../edit/main/translations/af.json) |
-| [`ms`](translations/ms.json) | Bahasa Melayu | 26 of 26 | not yet – [be the first](../../edit/main/translations/ms.json) |
-| [`bs`](translations/bs.json) | Bosanski | 26 of 26 | not yet – [be the first](../../edit/main/translations/bs.json) |
-| [`ca`](translations/ca.json) | Català | 26 of 26 | not yet – [be the first](../../edit/main/translations/ca.json) |
-| [`cy`](translations/cy.json) | Cymraeg | 26 of 26 | not yet – [be the first](../../edit/main/translations/cy.json) |
-| [`da`](translations/da.json) | Dansk | 26 of 26 | not yet – [be the first](../../edit/main/translations/da.json) |
-| [`et`](translations/et.json) | Eesti | 26 of 26 | not yet – [be the first](../../edit/main/translations/et.json) |
-| [`es`](translations/es.json) | Español | 26 of 26 | not yet – [be the first](../../edit/main/translations/es.json) |
-| [`eo`](translations/eo.json) | Esperanto | 26 of 26 | not yet – [be the first](../../edit/main/translations/eo.json) |
-| [`eu`](translations/eu.json) | Euskara | 26 of 26 | not yet – [be the first](../../edit/main/translations/eu.json) |
-| [`fr`](translations/fr.json) | Français | 26 of 26 | not yet – [be the first](../../edit/main/translations/fr.json) |
-| [`fy`](translations/fy.json) | Frysk | 26 of 26 | not yet – [be the first](../../edit/main/translations/fy.json) |
-| [`ga`](translations/ga.json) | Gaeilge | 26 of 26 | not yet – [be the first](../../edit/main/translations/ga.json) |
-| [`gl`](translations/gl.json) | Galego | 26 of 26 | not yet – [be the first](../../edit/main/translations/gl.json) |
-| [`hr`](translations/hr.json) | Hrvatski | 26 of 26 | not yet – [be the first](../../edit/main/translations/hr.json) |
-| [`id`](translations/id.json) | Indonesia | 26 of 26 | not yet – [be the first](../../edit/main/translations/id.json) |
-| [`it`](translations/it.json) | Italiano | 26 of 26 | not yet – [be the first](../../edit/main/translations/it.json) |
-| [`lv`](translations/lv.json) | Latviešu | 26 of 26 | not yet – [be the first](../../edit/main/translations/lv.json) |
-| [`lt`](translations/lt.json) | Lietuvių | 26 of 26 | not yet – [be the first](../../edit/main/translations/lt.json) |
-| [`lb`](translations/lb.json) | Lëtzebuergesch | 26 of 26 | not yet – [be the first](../../edit/main/translations/lb.json) |
-| [`hu`](translations/hu.json) | Magyar | 26 of 26 | not yet – [be the first](../../edit/main/translations/hu.json) |
-| [`nl`](translations/nl.json) | Nederlands | 26 of 26 | not yet – [be the first](../../edit/main/translations/nl.json) |
-| [`nb`](translations/nb.json) | Norsk bokmål | 26 of 26 | not yet – [be the first](../../edit/main/translations/nb.json) |
-| [`pl`](translations/pl.json) | Polski | 26 of 26 | not yet – [be the first](../../edit/main/translations/pl.json) |
-| [`pt`](translations/pt.json) | Português | 26 of 26 | not yet – [be the first](../../edit/main/translations/pt.json) |
-| [`pt-BR`](translations/pt-BR.json) | Português (BR) | 26 of 26 | not yet – [be the first](../../edit/main/translations/pt-BR.json) |
-| [`ro`](translations/ro.json) | Română | 26 of 26 | not yet – [be the first](../../edit/main/translations/ro.json) |
-| [`sq`](translations/sq.json) | Shqip | 26 of 26 | not yet – [be the first](../../edit/main/translations/sq.json) |
-| [`sk`](translations/sk.json) | Slovenčina | 26 of 26 | not yet – [be the first](../../edit/main/translations/sk.json) |
-| [`sl`](translations/sl.json) | Slovenščina | 26 of 26 | not yet – [be the first](../../edit/main/translations/sl.json) |
-| [`sr-Latn`](translations/sr-Latn.json) | Srpski | 26 of 26 | not yet – [be the first](../../edit/main/translations/sr-Latn.json) |
-| [`fi`](translations/fi.json) | Suomi | 26 of 26 | not yet – [be the first](../../edit/main/translations/fi.json) |
-| [`sv`](translations/sv.json) | Svenska | 26 of 26 | not yet – [be the first](../../edit/main/translations/sv.json) |
-| [`vi`](translations/vi.json) | Tiếng Việt | 26 of 26 | not yet – [be the first](../../edit/main/translations/vi.json) |
-| [`tr`](translations/tr.json) | Türkçe | 26 of 26 | not yet – [be the first](../../edit/main/translations/tr.json) |
-| [`is`](translations/is.json) | Íslenska | 26 of 26 | not yet – [be the first](../../edit/main/translations/is.json) |
-| [`cs`](translations/cs.json) | Čeština | 26 of 26 | not yet – [be the first](../../edit/main/translations/cs.json) |
-| [`el`](translations/el.json) | Ελληνικά | 26 of 26 | not yet – [be the first](../../edit/main/translations/el.json) |
-| [`bg`](translations/bg.json) | Български | 26 of 26 | not yet – [be the first](../../edit/main/translations/bg.json) |
-| [`mk`](translations/mk.json) | Македонски | 26 of 26 | not yet – [be the first](../../edit/main/translations/mk.json) |
-| [`ru`](translations/ru.json) | Русский | 26 of 26 | not yet – [be the first](../../edit/main/translations/ru.json) |
-| [`sr`](translations/sr.json) | Српски | 26 of 26 | not yet – [be the first](../../edit/main/translations/sr.json) |
-| [`uk`](translations/uk.json) | Українська | 26 of 26 | not yet – [be the first](../../edit/main/translations/uk.json) |
-| [`hy`](translations/hy.json) | Հայերեն | 26 of 26 | not yet – [be the first](../../edit/main/translations/hy.json) |
-| [`he`](translations/he.json) | עברית | 26 of 26 | not yet – [be the first](../../edit/main/translations/he.json) |
-| [`ur`](translations/ur.json) | اردو | 26 of 26 | not yet – [be the first](../../edit/main/translations/ur.json) |
-| [`ar`](translations/ar.json) | العربية | 26 of 26 | not yet – [be the first](../../edit/main/translations/ar.json) |
-| [`fa`](translations/fa.json) | فارسی | 26 of 26 | not yet – [be the first](../../edit/main/translations/fa.json) |
-| [`hi`](translations/hi.json) | हिन्दी | 26 of 26 | not yet – [be the first](../../edit/main/translations/hi.json) |
-| [`bn`](translations/bn.json) | বাংলা | 26 of 26 | not yet – [be the first](../../edit/main/translations/bn.json) |
-| [`ta`](translations/ta.json) | தமிழ் | 26 of 26 | not yet – [be the first](../../edit/main/translations/ta.json) |
-| [`te`](translations/te.json) | తెలుగు | 26 of 26 | not yet – [be the first](../../edit/main/translations/te.json) |
-| [`ml`](translations/ml.json) | മലയാളം | 26 of 26 | not yet – [be the first](../../edit/main/translations/ml.json) |
-| [`th`](translations/th.json) | ไทย | 26 of 26 | not yet – [be the first](../../edit/main/translations/th.json) |
-| [`ka`](translations/ka.json) | ქართული | 26 of 26 | not yet – [be the first](../../edit/main/translations/ka.json) |
-| [`ja`](translations/ja.json) | 日本語 | 26 of 26 | not yet – [be the first](../../edit/main/translations/ja.json) |
-| [`zh-Hans`](translations/zh-Hans.json) | 简体中文 | 26 of 26 | not yet – [be the first](../../edit/main/translations/zh-Hans.json) |
-| [`zh-Hant`](translations/zh-Hant.json) | 繁體中文 | 26 of 26 | not yet – [be the first](../../edit/main/translations/zh-Hant.json) |
-| [`ko`](translations/ko.json) | 한국어 | 26 of 26 | not yet – [be the first](../../edit/main/translations/ko.json) |
+| [`af`](translations/af.json) | Afrikaans | 27 of 27 | not yet – [be the first](../../edit/main/translations/af.json) |
+| [`ms`](translations/ms.json) | Bahasa Melayu | 27 of 27 | not yet – [be the first](../../edit/main/translations/ms.json) |
+| [`bs`](translations/bs.json) | Bosanski | 27 of 27 | not yet – [be the first](../../edit/main/translations/bs.json) |
+| [`ca`](translations/ca.json) | Català | 27 of 27 | not yet – [be the first](../../edit/main/translations/ca.json) |
+| [`cy`](translations/cy.json) | Cymraeg | 27 of 27 | not yet – [be the first](../../edit/main/translations/cy.json) |
+| [`da`](translations/da.json) | Dansk | 27 of 27 | not yet – [be the first](../../edit/main/translations/da.json) |
+| [`et`](translations/et.json) | Eesti | 27 of 27 | not yet – [be the first](../../edit/main/translations/et.json) |
+| [`es`](translations/es.json) | Español | 27 of 27 | not yet – [be the first](../../edit/main/translations/es.json) |
+| [`eo`](translations/eo.json) | Esperanto | 27 of 27 | not yet – [be the first](../../edit/main/translations/eo.json) |
+| [`eu`](translations/eu.json) | Euskara | 27 of 27 | not yet – [be the first](../../edit/main/translations/eu.json) |
+| [`fr`](translations/fr.json) | Français | 27 of 27 | not yet – [be the first](../../edit/main/translations/fr.json) |
+| [`fy`](translations/fy.json) | Frysk | 27 of 27 | not yet – [be the first](../../edit/main/translations/fy.json) |
+| [`ga`](translations/ga.json) | Gaeilge | 27 of 27 | not yet – [be the first](../../edit/main/translations/ga.json) |
+| [`gl`](translations/gl.json) | Galego | 27 of 27 | not yet – [be the first](../../edit/main/translations/gl.json) |
+| [`hr`](translations/hr.json) | Hrvatski | 27 of 27 | not yet – [be the first](../../edit/main/translations/hr.json) |
+| [`id`](translations/id.json) | Indonesia | 27 of 27 | not yet – [be the first](../../edit/main/translations/id.json) |
+| [`it`](translations/it.json) | Italiano | 27 of 27 | not yet – [be the first](../../edit/main/translations/it.json) |
+| [`lv`](translations/lv.json) | Latviešu | 27 of 27 | not yet – [be the first](../../edit/main/translations/lv.json) |
+| [`lt`](translations/lt.json) | Lietuvių | 27 of 27 | not yet – [be the first](../../edit/main/translations/lt.json) |
+| [`lb`](translations/lb.json) | Lëtzebuergesch | 27 of 27 | not yet – [be the first](../../edit/main/translations/lb.json) |
+| [`hu`](translations/hu.json) | Magyar | 27 of 27 | not yet – [be the first](../../edit/main/translations/hu.json) |
+| [`nl`](translations/nl.json) | Nederlands | 27 of 27 | not yet – [be the first](../../edit/main/translations/nl.json) |
+| [`nb`](translations/nb.json) | Norsk bokmål | 27 of 27 | not yet – [be the first](../../edit/main/translations/nb.json) |
+| [`pl`](translations/pl.json) | Polski | 27 of 27 | not yet – [be the first](../../edit/main/translations/pl.json) |
+| [`pt`](translations/pt.json) | Português | 27 of 27 | not yet – [be the first](../../edit/main/translations/pt.json) |
+| [`pt-BR`](translations/pt-BR.json) | Português (BR) | 27 of 27 | not yet – [be the first](../../edit/main/translations/pt-BR.json) |
+| [`ro`](translations/ro.json) | Română | 27 of 27 | not yet – [be the first](../../edit/main/translations/ro.json) |
+| [`sq`](translations/sq.json) | Shqip | 27 of 27 | not yet – [be the first](../../edit/main/translations/sq.json) |
+| [`sk`](translations/sk.json) | Slovenčina | 27 of 27 | not yet – [be the first](../../edit/main/translations/sk.json) |
+| [`sl`](translations/sl.json) | Slovenščina | 27 of 27 | not yet – [be the first](../../edit/main/translations/sl.json) |
+| [`sr-Latn`](translations/sr-Latn.json) | Srpski | 27 of 27 | not yet – [be the first](../../edit/main/translations/sr-Latn.json) |
+| [`fi`](translations/fi.json) | Suomi | 27 of 27 | not yet – [be the first](../../edit/main/translations/fi.json) |
+| [`sv`](translations/sv.json) | Svenska | 27 of 27 | not yet – [be the first](../../edit/main/translations/sv.json) |
+| [`vi`](translations/vi.json) | Tiếng Việt | 27 of 27 | not yet – [be the first](../../edit/main/translations/vi.json) |
+| [`tr`](translations/tr.json) | Türkçe | 27 of 27 | not yet – [be the first](../../edit/main/translations/tr.json) |
+| [`is`](translations/is.json) | Íslenska | 27 of 27 | not yet – [be the first](../../edit/main/translations/is.json) |
+| [`cs`](translations/cs.json) | Čeština | 27 of 27 | not yet – [be the first](../../edit/main/translations/cs.json) |
+| [`el`](translations/el.json) | Ελληνικά | 27 of 27 | not yet – [be the first](../../edit/main/translations/el.json) |
+| [`bg`](translations/bg.json) | Български | 27 of 27 | not yet – [be the first](../../edit/main/translations/bg.json) |
+| [`mk`](translations/mk.json) | Македонски | 27 of 27 | not yet – [be the first](../../edit/main/translations/mk.json) |
+| [`ru`](translations/ru.json) | Русский | 27 of 27 | not yet – [be the first](../../edit/main/translations/ru.json) |
+| [`sr`](translations/sr.json) | Српски | 27 of 27 | not yet – [be the first](../../edit/main/translations/sr.json) |
+| [`uk`](translations/uk.json) | Українська | 27 of 27 | not yet – [be the first](../../edit/main/translations/uk.json) |
+| [`hy`](translations/hy.json) | Հայերեն | 27 of 27 | not yet – [be the first](../../edit/main/translations/hy.json) |
+| [`he`](translations/he.json) | עברית | 27 of 27 | not yet – [be the first](../../edit/main/translations/he.json) |
+| [`ur`](translations/ur.json) | اردو | 27 of 27 | not yet – [be the first](../../edit/main/translations/ur.json) |
+| [`ar`](translations/ar.json) | العربية | 27 of 27 | not yet – [be the first](../../edit/main/translations/ar.json) |
+| [`fa`](translations/fa.json) | فارسی | 27 of 27 | not yet – [be the first](../../edit/main/translations/fa.json) |
+| [`hi`](translations/hi.json) | हिन्दी | 27 of 27 | not yet – [be the first](../../edit/main/translations/hi.json) |
+| [`bn`](translations/bn.json) | বাংলা | 27 of 27 | not yet – [be the first](../../edit/main/translations/bn.json) |
+| [`ta`](translations/ta.json) | தமிழ் | 27 of 27 | not yet – [be the first](../../edit/main/translations/ta.json) |
+| [`te`](translations/te.json) | తెలుగు | 27 of 27 | not yet – [be the first](../../edit/main/translations/te.json) |
+| [`ml`](translations/ml.json) | മലയാളം | 27 of 27 | not yet – [be the first](../../edit/main/translations/ml.json) |
+| [`th`](translations/th.json) | ไทย | 27 of 27 | not yet – [be the first](../../edit/main/translations/th.json) |
+| [`ka`](translations/ka.json) | ქართული | 27 of 27 | not yet – [be the first](../../edit/main/translations/ka.json) |
+| [`ja`](translations/ja.json) | 日本語 | 27 of 27 | not yet – [be the first](../../edit/main/translations/ja.json) |
+| [`zh-Hans`](translations/zh-Hans.json) | 简体中文 | 27 of 27 | not yet – [be the first](../../edit/main/translations/zh-Hans.json) |
+| [`zh-Hant`](translations/zh-Hant.json) | 繁體中文 | 27 of 27 | not yet – [be the first](../../edit/main/translations/zh-Hant.json) |
+| [`ko`](translations/ko.json) | 한국어 | 27 of 27 | not yet – [be the first](../../edit/main/translations/ko.json) |
 <!-- table:end -->
 
 ---

@@ -24,5 +24,6 @@
   "outgoing call, not reached": "발신 전화, 응답 없음",
   "answered call": "받은 전화",
   "No calls recorded yet.": "아직 기록된 통화가 없습니다.",
-  "no missed calls": "부재중 전화 없음"
+  "no missed calls": "부재중 전화 없음",
+  "seen": "확인함"
 }

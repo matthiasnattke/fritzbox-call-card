@@ -24,5 +24,6 @@
   "outgoing call, not reached": "apel efectuat, fără răspuns",
   "answered call": "apel preluat",
   "No calls recorded yet.": "Încă nu există apeluri înregistrate.",
-  "no missed calls": "fără apeluri pierdute"
+  "no missed calls": "fără apeluri pierdute",
+  "seen": "văzut"
 }

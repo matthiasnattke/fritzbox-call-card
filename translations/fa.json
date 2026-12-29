@@ -24,5 +24,6 @@
   "outgoing call, not reached": "تماس خروجی، بدون پاسخ",
   "answered call": "تماس پاسخ‌داده‌شده",
   "No calls recorded yet.": "هنوز تماسی ثبت نشده است.",
-  "no missed calls": "تماس بی‌پاسخ نیست"
+  "no missed calls": "تماس بی‌پاسخ نیست",
+  "seen": "دیده شد"
 }

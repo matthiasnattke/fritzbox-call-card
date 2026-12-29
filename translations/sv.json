@@ -24,5 +24,6 @@
   "outgoing call, not reached": "utgående samtal, inget svar",
   "answered call": "besvarat samtal",
   "No calls recorded yet.": "Inga samtal registrerade ännu.",
-  "no missed calls": "inga missade samtal"
+  "no missed calls": "inga missade samtal",
+  "seen": "sett"
 }

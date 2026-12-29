@@ -24,5 +24,6 @@
   "outgoing call, not reached": "utgående anrop, ikke svar",
   "answered call": "besvart anrop",
   "No calls recorded yet.": "Ingen anrop registrert ennå.",
-  "no missed calls": "ingen tapte anrop"
+  "no missed calls": "ingen tapte anrop",
+  "seen": "sett"
 }

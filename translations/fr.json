@@ -24,5 +24,6 @@
   "outgoing call, not reached": "appel sortant, sans réponse",
   "answered call": "appel reçu",
   "No calls recorded yet.": "Aucun appel enregistré pour l’instant.",
-  "no missed calls": "aucun appel manqué"
+  "no missed calls": "aucun appel manqué",
+  "seen": "vu"
 }

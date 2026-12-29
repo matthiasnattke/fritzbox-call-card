@@ -1,6 +1,6 @@
 /* FRITZ!Box Call Card – current call and call list (answered, dialled, missed) from the FRITZ!Box call monitor integration.
    MIT License – see LICENSE */
-const FCC_VERSION = '1.2.0';
+const FCC_VERSION = '1.3.0';
 // English and German are built in. All other languages of Home Assistant are in fritzbox-call-card-lang.js (made from translations/*.json) and are loaded when needed.
 const FCC_ALIAS = { 'es-419': 'es', gsw: 'de', nn: 'nb', no: 'nb' };
 const FCC_CODES = ['af', 'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'ga', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'lb', 'lt', 'lv', 'mk', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sr-Latn', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
@@ -20,8 +20,8 @@ const FCC_LANG = (h) => {
   return 'en';
 };
 const FCC_I18N = {
-  en: { title: 'Phone', unknown: 'Unknown number', today: 'today', yesterday: 'yesterday', ringing: 'Ringing', silent: ' · phones stay silent', dialing: 'Dialling', talking: 'On a call', loading: 'Loading calls …', missed: 'missed', called: 'called', notReached: 'called, not reached', answered: 'answered', empty: 'No calls recorded yet. The list fills up from the next call on.', newMissed: (n) => `${n} missed`, nothingMissed: 'nothing missed', quietOn: (to, hm) => `🔕 Do not disturb · phones silent until ${hm(to)}`, quietOff: (f, t, hm) => `🔔 Do not disturb daily ${hm(f)}–${hm(t)}` },
-  de: { title: 'Telefon', unknown: 'Unbekannte Nummer', today: 'heute', yesterday: 'gestern', ringing: 'Es klingelt', silent: ' · Telefone bleiben stumm', dialing: 'Es wird gewählt', talking: 'Im Gespräch', loading: 'Anrufe werden geladen …', missed: 'verpasst', called: 'angerufen', notReached: 'angerufen, nicht erreicht', answered: 'angenommen', empty: 'Noch keine Anrufe aufgezeichnet. Die Liste füllt sich ab dem nächsten Anruf.', newMissed: (n) => `${n} verpasst`, nothingMissed: 'nichts verpasst', quietOn: (to) => `🔕 Klingelsperre aktiv · Telefone stumm bis ${to} Uhr`, quietOff: (f, t) => `🔔 Klingelsperre täglich ${f}–${t} Uhr` },
+  en: { title: 'Phone', unknown: 'Unknown number', today: 'today', yesterday: 'yesterday', ringing: 'Ringing', silent: ' · phones stay silent', dialing: 'Dialling', talking: 'On a call', loading: 'Loading calls …', missed: 'missed', called: 'called', notReached: 'called, not reached', answered: 'answered', empty: 'No calls recorded yet. The list fills up from the next call on.', newMissed: (n) => `${n} missed`, nothingMissed: 'nothing missed', seen: 'seen', quietOn: (to, hm) => `🔕 Do not disturb · phones silent until ${hm(to)}`, quietOff: (f, t, hm) => `🔔 Do not disturb daily ${hm(f)}–${hm(t)}` },
+  de: { title: 'Telefon', unknown: 'Unbekannte Nummer', today: 'heute', yesterday: 'gestern', ringing: 'Es klingelt', silent: ' · Telefone bleiben stumm', dialing: 'Es wird gewählt', talking: 'Im Gespräch', loading: 'Anrufe werden geladen …', missed: 'verpasst', called: 'angerufen', notReached: 'angerufen, nicht erreicht', answered: 'angenommen', empty: 'Noch keine Anrufe aufgezeichnet. Die Liste füllt sich ab dem nächsten Anruf.', newMissed: (n) => `${n} verpasst`, nothingMissed: 'nichts verpasst', seen: 'gesehen', quietOn: (to) => `🔕 Klingelsperre aktiv · Telefone stumm bis ${to} Uhr`, quietOff: (f, t) => `🔔 Klingelsperre täglich ${f}–${t} Uhr` },
 };
 // Labels of the visual editor follow the language of the Home Assistant user.
 const FCC_UI = (o) => { const el = document.querySelector('home-assistant'); return o[FCC_LANG(el && el.hass)]; };
@@ -94,7 +94,7 @@ class FritzboxCallCard extends HTMLElement {
       computeLabel: (s) => T[s.name], computeHelper: (s) => T[s.name + '_'],
     };
   }
-  setConfig(c) { if (!c || !c.entity) throw new Error('entity (call monitor sensor) is required'); this._c = c; this._st = null; this._calls = null; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); FCC_A11Y(this, { keys: '.pl.no', hide: '.ic, .li' }); }
+  setConfig(c) { if (!c || !c.entity) throw new Error('entity (call monitor sensor) is required'); this._c = c; this._st = null; this._calls = null; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); FCC_A11Y(this, { hide: '.av, .dir' }); }
   getCardSize() { return this._c.compact ? 3 : 6; }
   getGridOptions() { return { columns: 12, rows: 'auto' }; }
   connectedCallback() { this._tm = setInterval(() => { const s = this._hass && this._hass.states[this._c.entity]; const hh = new Date().getHours(); if ((s && s.state !== 'idle') || hh !== this._hh) { this._hh = hh; this._render(); } }, 1000); }
@@ -160,41 +160,66 @@ class FritzboxCallCard extends HTMLElement {
     const iso = (num) => '\u2066' + esc(num) + '\u2069'; // numbers keep their order in right-to-left languages
     const who = (name0, num) => ((name) => (name ? esc(name) : num ? iso(num) : T.unknown))(name0 || this._name(num));
     const mmss = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
-    const when = (t) => { const d = new Date(t), d0 = new Date(); d0.setHours(0, 0, 0, 0); const n = Math.round((new Date(d).setHours(0, 0, 0, 0) - d0.getTime()) / 86400e3), hm = d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', ...FCC_F.t }); return (n === 0 ? T.today : n === -1 ? T.yesterday : d.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'numeric' })) + ' ' + hm; };
+    const clock = (t) => new Date(t).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', ...FCC_F.t });
+    const dayKey = (t) => new Date(t).setHours(0, 0, 0, 0), today = dayKey(Date.now()), yest = new Date(today); yest.setDate(yest.getDate() - 1);
+    const dayName = (k) => (k === today ? T.today : k === yest.getTime() ? T.yesterday : new Date(k).toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' }));
+    const un = (v, unit) => { try { return new Intl.NumberFormat(loc, { style: 'unit', unit, unitDisplay: 'short' }).format(v); } catch (e) { return v + ' ' + unit; } };
+    const dur = (sec) => { const m = Math.round(sec / 60); return sec < 60 ? un(Math.round(sec), 'second') : m < 60 ? un(m, 'minute') : un(Math.floor(m / 60), 'hour') + (m % 60 ? ' ' + un(m % 60, 'minute') : ''); };
+    // Contacts get a circle in a colour of their own with their initials, unknown numbers a phone.
+    const PAL = ['#3b6cc9', '#b8446f', '#217a5f', '#8a5d0e', '#7a57c7', '#b04a32', '#237389', '#5c6b20'], PHONE = '<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/>';
+    const hue = (k) => { let x = 0; for (const ch of String(k)) x = (x * 31 + ch.codePointAt(0)) >>> 0; return PAL[x % PAL.length]; };
+    const ini = (name) => { const p = String(name).replace(/\(.*?\)/g, '').trim().split(/\s+/).filter(Boolean).map((w) => [...w][0]); return p.length ? (p[0] + (p.length > 1 ? p[p.length - 1] : '')).toLocaleUpperCase(loc) : '#'; };
+    const av = (name, cls) => (name ? `<span class="av ${cls || ''}" style="background:${hue(name)}">${esc(ini(name))}</span>` : `<span class="av anon ${cls || ''}"><svg viewBox="0 0 24 24">${PHONE}</svg></span>`);
     const hm = (x) => new Date(2024, 0, 1, x).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', ...FCC_F.t });
     let live = '';
     const qh = (v) => { const n = Number(v); return Number.isInteger(n) && n >= 0 && n <= 24 ? n : null; }, q = c.quiet && qh(c.quiet.from) != null && qh(c.quiet.to) != null ? { from: qh(c.quiet.from), to: qh(c.quiet.to) } : null, hr = new Date().getHours(), qon = !!q && (q.from > q.to ? hr >= q.from || hr < q.to : hr >= q.from && hr < q.to);
     if (s && !['idle', 'unavailable', 'unknown'].includes(s.state)) {
       const since = Math.max(0, (Date.now() - new Date(s.last_changed || s.last_updated).getTime()) / 1000);
-      if (s.state === 'ringing') live = `<div class="lv ring"><span class="li">📞</span><div><b>${T.ringing}${qon ? T.silent : ''}</b><span>${who(nm(a.from_name), nm(a.from))}${(nm(a.from_name) || this._name(nm(a.from))) && nm(a.from) ? ' · ' + iso(a.from) : ''}</span></div><i>${mmss(since)}</i></div>`;
-      else if (s.state === 'dialing') live = `<div class="lv dial"><span class="li">📱</span><div><b>${T.dialing}</b><span>${who(nm(a.to_name), nm(a.to))}</span></div><i>${mmss(since)}</i></div>`;
-      else live = `<div class="lv talk"><span class="li">🗣️</span><div><b>${T.talking}</b><span>${who(nm(a.with_name), nm(a.with))}</span></div><i>${mmss(since)}</i></div>`;
+      const st = s.state === 'ringing' || s.state === 'dialing' ? s.state : 'talking', k = { ringing: ['from', 'from_name'], dialing: ['to', 'to_name'], talking: ['with', 'with_name'] }[st], num = nm(a[k[0]]), name = nm(a[k[1]]) || this._name(num);
+      live = `<div class="lv ${st}"><div class="ring">${av(name, 'big')}${st === 'ringing' ? '<i></i><i></i>' : ''}</div><div class="lt"><span class="ll">${T[st]}${st === 'ringing' && qon ? T.silent : ''}</span><b>${who(name, num)}</b>${name && num ? `<span class="ln">${iso(num)}</span>` : ''}</div><div class="lc">${mmss(since)}</div></div>`;
     }
     const calls = this._calls, flag = this._flag(), on = !!flag && flag.state === 'on', since = flag ? new Date(flag.last_changed).getTime() || 0 : 0, seen = Math.max(this._seen(), on ? since - 300000 : since), missed = (calls || []).filter((x) => x.dir === 'in' && !x.ans), fresh = missed.filter((x) => x.t > seen);
     let body = `<div class="em">${T.loading}</div>`;
     if (calls) {
       const list = calls.slice(0, c.max || (c.compact ? 4 : 15));
-      body = list.length ? list.map((x) => { const miss = x.dir === 'in' && !x.ans, cls = miss ? 'ms' : x.dir === 'out' ? 'ou' : 'in'; return `<div class="r ${cls}${miss && x.t > seen ? ' nw' : ''}"><span class="ic">${miss ? '✕' : x.dir === 'out' ? '↗' : '↙'}</span><div><div class="a">${who(x.name, x.num)}</div><div class="b">${miss ? T.missed : x.dir === 'out' ? (x.ans ? T.called : T.notReached) : T.answered}${(x.name || this._name(x.num)) && x.num ? ' · ' + iso(x.num) : ''}</div></div><div class="w">${when(x.t)}${x.ans && x.dur ? `<small>${mmss(x.dur)} min</small>` : ''}</div></div>`; }).join('') : `<div class="em">${T.empty}</div>`;
+      let last = null;
+      body = list.length ? list.map((x) => {
+        const k = dayKey(x.t), dh = k !== last ? `<div class="dh">${esc(dayName(k))}</div>` : '', miss = x.dir === 'in' && !x.ans, nw = miss && x.t > seen, name = x.name || this._name(x.num); last = k;
+        const ico = miss ? '<path d="M5 5l14 14M19 5L5 19"/>' : x.dir === 'out' ? '<path d="M7 17L17 7M9 7h8v8"/>' : '<path d="M17 7L7 17M15 17H7V9"/>';
+        return `${dh}<div class="r${miss ? ' ms' : ''}${nw ? ' nw' : ''}"><div class="ap">${av(name)}<span class="dir ${miss ? 'm' : x.dir}"><svg viewBox="0 0 24 24">${ico}</svg></span></div><div class="tx"><div class="a">${who(name, x.num)}</div><div class="b">${miss ? T.missed : x.dir === 'out' ? (x.ans ? T.called : T.notReached) : T.answered}${x.ans && x.dur ? ' · ' + esc(dur(x.dur)) : ''}${name && x.num && !c.compact ? ' · ' + iso(x.num) : ''}</div></div><div class="w">${clock(x.t)}${nw ? '<i class="dot"></i>' : ''}</div></div>`;
+      }).join('') : `<div class="em">${T.empty}</div>`;
     }
-    const hd = fresh.length || on ? `<span class="pl no">${fresh.length ? T.newMissed(fresh.length) : T.missed}</span>` : calls && calls.length ? `<span class="pl ok">${T.nothingMissed}</span>` : '';
+    const hd = fresh.length || on ? `<button class="pl no">${fresh.length ? T.newMissed(fresh.length) : T.missed}<span>✓ ${T.seen}</span></button>` : calls && calls.length ? `<span class="pl ok">${T.nothingMissed}</span>` : '';
     this.shadowRoot.innerHTML = `<style>
-ha-card{display:block;padding:14px;overflow:hidden}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.tt{font-size:20px}
-.pl{font-size:12px;padding:3px 10px;border-radius:99px}.pl.no{background:rgba(229,57,53,.15);color:#c62828;color:color-mix(in srgb,#c62828 50%,var(--primary-text-color,#212121));cursor:pointer}.pl.ok{background:rgba(67,185,107,.16);color:#1e8a4c;color:color-mix(in srgb,#1e8a4c 50%,var(--primary-text-color,#212121))}
-.lv{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border-radius:14px;padding:12px;margin-bottom:8px;color:#fff}
-.lv.ring{background:#c62828;animation:rg 1s ease-in-out infinite}.lv.talk{background:#2e9b57}.lv.dial{background:#3d7fc4}
-@keyframes rg{50%{background:#8e1b1b}}
-.li{font-size:24px}.lv b{display:block;font-size:13px;font-weight:600}.lv span{font-size:17px;font-weight:600}.lv i{font-style:normal;font-variant-numeric:tabular-nums;font-size:14px}
-.r{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--divider-color,#e3e3e3)}
-.r:first-of-type{border-top:none}
-.ic{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
-.in .ic{background:rgba(67,185,107,.18);color:#1e8a4c;color:color-mix(in srgb,#1e8a4c 50%,var(--primary-text-color,#212121))}.ou .ic{background:rgba(61,127,196,.18);color:#1f6fb8;color:color-mix(in srgb,#1f6fb8 50%,var(--primary-text-color,#212121))}.ms .ic{background:rgba(229,57,53,.15);color:#c62828;color:color-mix(in srgb,#c62828 50%,var(--primary-text-color,#212121))}
-.a{font-size:14.5px;font-weight:600}.ms .a{color:#c62828;color:color-mix(in srgb,#c62828 50%,var(--primary-text-color,#212121))}.nw .a::after{content:' •'}
-.b{font-size:12px;color:var(--secondary-text-color,#666)}
-.w{font-size:12.5px;text-align:end;white-space:nowrap}.w small{display:block;font-size:11.5px;color:var(--secondary-text-color,#666)}
-.em{font-size:13.5px;color:var(--secondary-text-color,#666);padding:4px 0}
+:host{--ok:#2e9b57;--in:#3d7fc4;--ms:#d63b36}
+ha-card{display:block;padding:16px 16px 12px;overflow:hidden}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.tt{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:500}.tt svg{width:20px;height:20px;fill:var(--primary-color,#03a9f4)}
+.pl{font:inherit;font-size:12px;padding:4px 11px;border-radius:99px;border:none;display:inline-flex;gap:6px;align-items:center}
+.pl.ok{background:rgba(46,155,87,.13);color:var(--ok);color:color-mix(in srgb,var(--ok) 50%,var(--primary-text-color,#212121))}
+.pl.no{background:rgba(214,59,54,.13);color:var(--ms);color:color-mix(in srgb,var(--ms) 50%,var(--primary-text-color,#212121));font-weight:600;cursor:pointer}.pl.no span{font-weight:400;border-inline-start:1px solid rgba(214,59,54,.35);padding-inline-start:6px}.pl.no:hover{background:rgba(214,59,54,.22)}
+.lv{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border-radius:18px;padding:14px 16px;margin-bottom:12px;color:#fff;position:relative;overflow:hidden}
+.lv.ringing{background:linear-gradient(135deg,#a81f1b,#c93a2c)}.lv.talking{background:linear-gradient(135deg,#1b6b3a,#27804a)}.lv.dialing{background:linear-gradient(135deg,#28598f,#3570b0)}
+.ring{position:relative;width:52px;height:52px}.ring i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:wv 1.8s ease-out infinite}.ring i+i{animation-delay:.9s}
+@keyframes wv{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.lt{min-width:0}.ll{display:block;font-size:12px;letter-spacing:.02em}.lt b{display:block;font-size:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ln{font-size:12px}
+.lc{font-variant-numeric:tabular-nums;font-size:15px;font-weight:600;background:rgba(0,0,0,.18);padding:4px 10px;border-radius:99px}
+.av{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:13.5px;font-weight:600;letter-spacing:.02em;flex:none}
+.av.anon{background:rgba(127,127,127,.22)}.av.anon svg{width:17px;height:17px;fill:var(--secondary-text-color,#777)}
+.av.big{width:52px;height:52px;font-size:18px;box-shadow:0 0 0 3px rgba(255,255,255,.35)}.lv .av.anon{background:rgba(255,255,255,.25)}.lv .av.anon svg{fill:#fff}
+.dh{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--secondary-text-color,#777);margin:10px 0 2px}.dh:first-child{margin-top:0}
+.r{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:7px 6px;margin:0 -6px;border-radius:12px}
+.r.nw{background:rgba(214,59,54,.07);cursor:pointer}
+.ap{position:relative}.dir{position:absolute;inset-inline-end:-6px;bottom:-4px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--card-background-color,#fff)}
+.dir svg{width:9px;height:9px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dir.in{background:var(--ok)}.dir.out{background:var(--in)}.dir.m{background:var(--ms)}
+.tx{min-width:0}.a{font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ms .a{color:var(--ms);color:color-mix(in srgb,var(--ms) 50%,var(--primary-text-color,#212121));font-weight:600}
+.b{font-size:12px;color:var(--secondary-text-color,#777);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w{font-size:12.5px;color:var(--secondary-text-color,#777);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ms);display:inline-block}
+.em{font-size:13.5px;color:var(--secondary-text-color,#666);padding:6px 0}
 .qt{margin-top:8px;font-size:12.5px;color:var(--secondary-text-color,#666);border-radius:9px;padding:6px 10px;background:rgba(127,127,127,.10)}.qt.on{background:rgba(92,107,192,.16);color:#3f51b5;color:color-mix(in srgb,#3f51b5 50%,var(--primary-text-color,#212121));font-weight:600}
-</style><ha-card><div class="hd"><div class="tt">${esc(c.title || T.title)}</div>${hd}</div>${live}${body}${q ? `<div class="qt${qon ? ' on' : ''}">${qon ? T.quietOn(q.to, hm) : T.quietOff(q.from, q.to, hm)}</div>` : ''}</ha-card>`;
+</style><ha-card><div class="hd"><div class="tt"><svg viewBox="0 0 24 24">${PHONE}</svg>${esc(c.title || T.title)}</div>${hd}</div>${live}${body}${q ? `<div class="qt${qon ? ' on' : ''}">${qon ? T.quietOn(q.to, hm) : T.quietOff(q.from, q.to, hm)}</div>` : ''}</ha-card>`;
     const mark = () => { try { localStorage.setItem(this._key(), String(Date.now())); } catch (e) { /* no storage */ } const g = this._flag(); if (g && g.state === 'on') h.callService('input_boolean', 'turn_off', { entity_id: c.missed_flag }); this._render(); };
     const p = this.shadowRoot.querySelector('.pl.no'); if (p) p.addEventListener('click', mark);
     this.shadowRoot.querySelectorAll('.r.nw').forEach((e) => e.addEventListener('click', mark));

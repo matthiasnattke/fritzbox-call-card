@@ -24,5 +24,6 @@
   "outgoing call, not reached": "撥出電話，無人接聽",
   "answered call": "已接來電",
   "No calls recorded yet.": "尚無通話紀錄。",
-  "no missed calls": "沒有未接來電"
+  "no missed calls": "沒有未接來電",
+  "seen": "已看"
 }

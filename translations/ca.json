@@ -24,5 +24,6 @@
   "outgoing call, not reached": "trucada sortint, sense resposta",
   "answered call": "trucada contestada",
   "No calls recorded yet.": "Encara no hi ha trucades registrades.",
-  "no missed calls": "sense trucades perdudes"
+  "no missed calls": "sense trucades perdudes",
+  "seen": "vist"
 }

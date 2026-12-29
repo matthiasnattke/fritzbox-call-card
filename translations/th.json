@@ -24,5 +24,6 @@
   "outgoing call, not reached": "สายโทรออก ไม่มีผู้รับ",
   "answered call": "สายที่รับแล้ว",
   "No calls recorded yet.": "ยังไม่มีบันทึกการโทร",
-  "no missed calls": "ไม่มีสายที่ไม่ได้รับ"
+  "no missed calls": "ไม่มีสายที่ไม่ได้รับ",
+  "seen": "ดูแล้ว"
 }

@@ -24,5 +24,6 @@
   "outgoing call, not reached": "مكالمة صادرة، لا رد",
   "answered call": "مكالمة مجابة",
   "No calls recorded yet.": "لم تُسجل أي مكالمات بعد.",
-  "no missed calls": "لا توجد مكالمات فائتة"
+  "no missed calls": "لا توجد مكالمات فائتة",
+  "seen": "تمت المشاهدة"
 }

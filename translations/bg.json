@@ -24,5 +24,6 @@
   "outgoing call, not reached": "изходящо обаждане, без отговор",
   "answered call": "прието обаждане",
   "No calls recorded yet.": "Все още няма записани обаждания.",
-  "no missed calls": "няма пропуснати обаждания"
+  "no missed calls": "няма пропуснати обаждания",
+  "seen": "видяно"
 }

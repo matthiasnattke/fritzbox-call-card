@@ -24,5 +24,6 @@
   "outgoing call, not reached": "lähtevä puhelu, ei vastausta",
   "answered call": "vastattu puhelu",
   "No calls recorded yet.": "Puheluita ei ole vielä kirjattu.",
-  "no missed calls": "ei vastaamattomia puheluita"
+  "no missed calls": "ei vastaamattomia puheluita",
+  "seen": "nähty"
 }

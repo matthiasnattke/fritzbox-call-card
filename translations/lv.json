@@ -24,5 +24,6 @@
   "outgoing call, not reached": "izejošs zvans, nav atbildes",
   "answered call": "atbildēts zvans",
   "No calls recorded yet.": "Vēl nav reģistrētu zvanu.",
-  "no missed calls": "nav neatbildētu zvanu"
+  "no missed calls": "nav neatbildētu zvanu",
+  "seen": "redzēts"
 }

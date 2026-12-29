@@ -24,5 +24,6 @@
   "outgoing call, not reached": "chamada realizada, sem resposta",
   "answered call": "chamada atendida",
   "No calls recorded yet.": "Ainda não há chamadas registradas.",
-  "no missed calls": "sem chamadas perdidas"
+  "no missed calls": "sem chamadas perdidas",
+  "seen": "visto"
 }

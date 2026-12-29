@@ -24,5 +24,6 @@
   "outgoing call, not reached": "odchozí hovor, bez odpovědi",
   "answered call": "přijatý hovor",
   "No calls recorded yet.": "Zatím nejsou zaznamenány žádné hovory.",
-  "no missed calls": "žádné zmeškané hovory"
+  "no missed calls": "žádné zmeškané hovory",
+  "seen": "viděno"
 }

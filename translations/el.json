@@ -24,5 +24,6 @@
   "outgoing call, not reached": "εξερχόμενη κλήση, χωρίς απάντηση",
   "answered call": "απαντημένη κλήση",
   "No calls recorded yet.": "Δεν έχουν καταγραφεί ακόμη κλήσεις.",
-  "no missed calls": "χωρίς αναπάντητες κλήσεις"
+  "no missed calls": "χωρίς αναπάντητες κλήσεις",
+  "seen": "προβλήθηκε"
 }
